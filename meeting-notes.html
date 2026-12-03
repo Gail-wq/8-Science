@@ -404,7 +404,7 @@ async function makeNotes(){
  const content=`Meeting: ${M.title||'Untitled meeting'}\nDate: ${M.date}\nLength: ${fmt(M.dur)}\nAttendees:\n${M.people.map(p=>'- '+p.name+(p.role?' ('+p.role+')':'')).join('\n')}\n\n<transcript>\n${tx}\n</transcript>`;
  let Anthropic;
  try{({default:Anthropic}=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.8.0/+esm'))}
- catch{fail('Could not load the Claude library. Check your internet connection.');return}
+ catch{fail('Could not load the Claude library. Check your internet connection.',true);return}
  try{const client=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
   const msg=await client.beta.messages.stream({model:'claude-opus-5-5',max_tokens:32000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
    output_config:{effort:'medium',format:{type:'json_schema',schema:SCHEMA}},system:SYS,messages:[{role:'user',content}]}).finalMessage();
@@ -414,7 +414,7 @@ async function makeNotes(){
  }catch(err){
   if(err instanceof Anthropic.AuthenticationError)fail('Your API key was not accepted. Check it in Settings.',true);
   else if(err instanceof Anthropic.RateLimitError)fail('Claude is busy right now. Wait a minute and press Make notes again.',true);
-  else if(err instanceof Anthropic.APIConnectionError)fail('Could not reach Claude. Check your internet connection.',true);
+  else if(err instanceof Anthropic.APIConnectionError)fail(/neocities\.org$/i.test(location.hostname)?'Could not reach Claude. Free Neocities sites block connections to other services, so AI notes need a Neocities Supporter plan. Basic notes are shown instead.':'Could not reach Claude. Check your internet connection.',true);
   else if(err instanceof Anthropic.APIError)fail('Claude returned an error ('+(err.status||'?')+'): '+err.message,true);
   else fail('Something went wrong while reading the notes: '+(err.message||err),true);return}
  finally{$('#sumBtn').disabled=false}
