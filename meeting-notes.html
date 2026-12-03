@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact work tool, a school minute-taker that never misses a word.
+   IDEA: the minutes book: who was there, what was said, who does what by when.
+   PICTURE: the live recorder itself: big running clock, record button, speakers lighting up.
+   COLOUR and TYPE: St Peter's navy and red on white; Montserrat headings, system sans body.
+   LAYOUT: three steps (People, Record, Notes); clock column + transcript; stacks under 760px. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#070f22);--panel:light-dark(#f4f5f8,#0f1b36);--ink:light-dark(#14203a,#e9ecf3);
+ --muted:light-dark(#56607a,#a3acc2);--line:light-dark(#d9dce4,#26365a);--navy:light-dark(#04142f,#e9ecf3);
+ --red:#d2232a;--red2:light-dark(#a8141b,#ff6b70);--ok:light-dark(#1d7a43,#5fd08f);--warn:light-dark(#a14a0b,#f0a35e);
+ --onred:#fff;--display:"Montserrat","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}h2{font-size:22px;font-weight:800}h3{font-size:17px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 16px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+button.red{background:var(--red);color:var(--onred);border-color:var(--red)}
+button.ghost{border-color:transparent;background:transparent}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px;width:100%}
+label{font-weight:600;font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
+.small{font-size:13px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{border-bottom:4px solid var(--red);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
+nav.steps{display:flex;gap:4px;flex-wrap:wrap}
+nav.steps button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted)}
+nav.steps button[aria-current=step]{color:var(--navy);border-bottom-color:var(--red)}
+.tools{display:flex;gap:6px}
+main section{display:none;padding-block:28px 64px}main section.on{display:block}
+.lead{color:var(--muted);max-width:68ch;margin:6px 0 22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.card{background:var(--panel);border-radius:14px;padding:18px}
+.person{display:grid;grid-template-columns:14px minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{width:14px;height:14px;border-radius:50%}
+.vs{font-size:13px;white-space:nowrap}.vs.ok{color:var(--ok)}.vs.no{color:var(--warn)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red);width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:36px;padding:4px 12px;border-radius:999px;font-size:14px}
+.read{border-left:4px solid var(--red);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:10px 0;font-size:15px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink);font-size:15px}.check input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none}
+.rec{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:28px;align-items:start}
+.clock{font-family:var(--display);font-weight:800;font-size:clamp(56px,8vw,88px);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.state{font-weight:700;color:var(--muted);margin:6px 0 16px;display:flex;gap:8px;align-items:center}
+.state .led{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.state.live .led{background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.state.live .led{animation:none}}
+.bigrec{width:112px;height:112px;border-radius:50%;background:var(--red);color:var(--onred);border:6px solid light-dark(#f6d3d4,#4a1518);font-family:var(--display);font-weight:800;font-size:14px;padding:0}
+.bigrec:disabled{opacity:1;cursor:default}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:18px 0}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
+.who{display:grid;gap:8px;margin-top:8px}
+.who div{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);transition:background .2s}
+.who div.talk{background:var(--panel);border-color:currentColor}
+.who b{font-weight:600;color:var(--ink)}.who span.small{margin-left:auto}
+.tx{border-top:2px solid var(--navy);max-height:70vh;overflow:auto}
+.line{display:grid;grid-template-columns:52px 150px minmax(0,1fr);gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:start}
+.line time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;padding-top:9px;cursor:pointer;white-space:nowrap}
+.line select{min-height:36px;padding:4px 8px;font-size:14px;font-weight:700;border-width:2px}
+.line select.unsure{border-style:dashed}
+.line .t{padding-top:6px;outline:none;border-radius:6px}.line .t:focus{background:var(--panel)}
+.line.interim .t{color:var(--muted);font-style:italic}
+.empty{color:var(--muted);padding:28px 4px}
+.notes{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.notes h2{margin:28px 0 10px;padding-top:12px;border-top:2px solid var(--navy)}
+.notes h2:first-child{margin-top:0}
+.notes ul{padding-left:20px;margin:0}.notes li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--navy);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}td.due,td.pr{white-space:nowrap}
+.pr b{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel)}.pr b.high{background:var(--red);color:var(--onred)}
+.talkrow{margin:10px 0}.talkrow div{display:flex;justify-content:space-between;font-size:14px}
+.talkrow .bar{height:10px}
+.banner{padding:12px 16px;border-radius:10px;background:var(--panel);border-left:4px solid var(--warn);margin-bottom:18px;font-size:15px}
+.banner.err{border-left-color:var(--red)}
+.side{position:sticky;top:90px;display:grid;gap:16px}
+audio{width:100%}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#04142f99}
+dialog form{padding:22px;display:grid;gap:14px}
+.hist{display:grid;gap:8px;max-height:50vh;overflow:auto}
+.hist div{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.hist div span{flex:1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:760px){.rec,.notes,.grid2{grid-template-columns:minmax(0,1fr)}.side{position:static}
+ .person{grid-template-columns:14px minmax(0,1fr) auto;}.person .role{grid-column:2/4}.person .vsw{grid-column:2/3}
+ .line{grid-template-columns:44px minmax(0,1fr)}.line .t{grid-column:1/3;padding-top:0}
+ .bigrec{width:96px;height:96px}header.top{position:static}}
+@media print{header.top,nav,.noprint,section:not(#notes){display:none!important}#notes{display:block!important}.notes{grid-template-columns:1fr}.side{position:static}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <h1>Meeting notes</h1>
+ <nav class="steps" aria-label="Steps">
+  <button data-go="people" aria-current="step">1 · Who's here</button>
+  <button data-go="record">2 · Record</button>
+  <button data-go="notes">3 · Notes</button>
+ </nav>
+ <div class="tools"><button class="ghost" id="histBtn">Past meetings</button><button class="ghost" id="setBtn">Settings</button></div>
+</div></header>
+
+<main class="wrap">
+<section id="people" class="on">
+ <p class="lead">Add everyone in the meeting and record a short voice sample for each person. The app uses the samples to work out who is speaking, then writes a summary, action points and a full transcript.</p>
+ <div class="grid2">
+  <div><label for="mTitle">Meeting</label><input id="mTitle" placeholder="e.g. Year 8 Science department meeting"></div>
+  <div><label for="mDate">Date</label><input id="mDate" type="date"></div>
+ </div>
+ <h2 style="margin:28px 0 4px">People</h2>
+ <div id="plist"></div>
+ <form id="addP" class="grid2" style="margin-top:14px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto">
+  <input id="pName" placeholder="Name" aria-label="Name" required>
+  <input id="pRole" placeholder="Role (optional)" aria-label="Role">
+  <button class="pri">Add person</button>
+ </form>
+ <div id="savedWrap" style="margin-top:14px"><label>Saved voices</label><div class="chips" id="saved"></div></div>
+ <div class="read"><b>Voice sample:</b> press <i>Record sample</i> beside a name and have that person read this aloud (about 10 seconds):<br>“Hi, this is my voice for today's meeting. I'm reading a few sentences so the app can learn how I sound. We'll talk about what's going well, what we'd like to change, and who will do what next.”</div>
+ <p class="small">No sample? You can still record. Change the name on any transcript line and the app learns that voice as it goes.</p>
+ <label class="check"><input type="checkbox" id="consent"> Everyone in this meeting knows it is being recorded and has agreed.</label>
+ <p style="margin-top:18px"><button class="red" id="toRec">Go to recording</button></p>
+</section>
+
+<section id="record">
+ <div class="rec">
+  <div>
+   <div class="clock" id="clock">00:00</div>
+   <div class="state" id="state"><span class="led"></span><span id="stateTx">Ready to record</span></div>
+   <div class="ctrl">
+    <button class="bigrec" id="recBtn">Start</button>
+    <div style="display:grid;gap:8px"><button id="pauseBtn" disabled>Pause</button><button id="stopBtn" disabled>Finish</button></div>
+   </div>
+   <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
+   <h3>Speaking now</h3>
+   <div class="who" id="who"></div>
+   <p class="small" id="srNote"></p>
+  </div>
+  <div>
+   <h2 style="margin-bottom:10px">Transcript</h2>
+   <div class="tx" id="tx"><p class="empty">The transcript appears here as people speak. Click a name to correct it, or click any text to edit it.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="notes">
+ <div id="nBanner"></div>
+ <div class="notes">
+  <div id="nMain"><p class="empty">Record a meeting, then press <b>Finish</b> to make the notes.</p></div>
+  <aside class="side noprint">
+   <div class="card"><h3 style="margin-bottom:10px">Notes</h3>
+    <div class="chips"><button class="pri" id="sumBtn">Make notes</button><button id="copyBtn">Copy</button><button id="dlBtn">Download</button><button id="printBtn">Print</button></div>
+    <p class="small" id="sumNote" style="margin:10px 0 0"></p></div>
+   <div class="card" id="audioCard" hidden><h3 style="margin-bottom:10px">Recording</h3><audio id="player" controls></audio><p style="margin:10px 0 0"><a id="audioDl" download="meeting.webm">Download audio</a></p></div>
+   <div class="card"><h3 style="margin-bottom:6px">Who spoke most</h3><div id="talk"></div></div>
+  </aside>
+ </div>
+</section>
+</main>
+
+<dialog id="setDlg"><form method="dialog">
+ <h2>Settings</h2>
+ <div><label for="key">Claude API key (for AI summaries)</label><input id="key" type="password" autocomplete="off" placeholder="sk-ant-…">
+ <p class="small">Kept only in this browser. Get a key at platform.claude.com. Without one you get basic notes made on this device.</p></div>
+ <div><label for="lang">Speech language</label><select id="lang">
+  <option value="en-NZ">English (New Zealand)</option><option value="en-AU">English (Australia)</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option>
+  <option value="fr-FR">French</option><option value="es-ES">Spanish</option><option value="de-DE">German</option><option value="zh-CN">Chinese (Mandarin)</option><option value="ja-JP">Japanese</option></select></div>
+ <p class="small">Live transcription uses your browser's speech service (best in Chrome or Edge). When you make AI notes, the transcript is sent to Anthropic's API.</p>
+ <div class="chips"><button class="pri" value="save" id="saveSet">Save</button><button value="cancel">Cancel</button></div>
+</form></dialog>
+
+<dialog id="histDlg"><form method="dialog">
+ <h2>Past meetings</h2><div class="hist" id="hist"></div>
+ <div class="chips"><button class="pri" id="newMtg" value="new">New meeting</button><button value="close">Close</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#d2232a','#0277bd','#1d7a43','#c55a11','#7b3fbf','#008b8b','#c2185b','#6b7a00'];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const uid=()=>Math.random().toString(36).slice(2,9);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- state ---------- */
+let M=fresh();
+const voice={};      // personId -> array of feature frames {m:Float32Array(12), p:pitch}
+const lineFr={};     // lineId -> frames heard during that line
+function fresh(){return{id:uid(),title:'',date:today(),people:[],lines:[],notes:null,dur:0}}
+const person=id=>M.people.find(p=>p.id===id);
+const nextColor=()=>COLORS.find(c=>!M.people.some(p=>p.color===c))||COLORS[M.people.length%COLORS.length];
+
+/* ---------- navigation ---------- */
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('nav.steps button').forEach(b=>b.dataset.go===id?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ if(id==='notes')renderNotes();window.scrollTo(0,0)}
+document.querySelectorAll('nav.steps button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- audio engine: mic, level, voice features ---------- */
+const A={ctx:null,stream:null,noise:.003,listeners:new Set()};
+async function ensureMic(){
+ if(A.stream)return;
+ if(!navigator.mediaDevices?.getUserMedia)throw new Error('This browser cannot use the microphone here. Open the page over https in Chrome, Edge or Safari.');
+ A.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ A.ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const src=A.ctx.createMediaStreamSource(A.stream);
+ A.an=A.ctx.createAnalyser();A.an.fftSize=2048;A.an.smoothingTimeConstant=0;
+ A.proc=A.ctx.createScriptProcessor(2048,1,1);
+ const mute=A.ctx.createGain();mute.gain.value=0;
+ src.connect(A.an);src.connect(A.proc);A.proc.connect(mute);mute.connect(A.ctx.destination);
+ A.spec=new Float32Array(A.an.frequencyBinCount);
+ A.bank=melBank(A.an.frequencyBinCount,A.ctx.sampleRate,26,100,6000);
+ A.cos=[];for(let k=1;k<=12;k++){const r=new Float32Array(26);for(let n=0;n<26;n++)r[n]=Math.cos(Math.PI*k*(n+.5)/26);A.cos.push(r)}
+ A.proc.onaudioprocess=e=>{const f=analyse(e.inputBuffer.getChannelData(0));for(const l of A.listeners)l(f)};
+}
+function melBank(nBins,sr,nb,lo,hi){
+ const mel=f=>2595*Math.log10(1+f/700),inv=m=>700*(10**(m/2595)-1),hz=sr/2/nBins;
+ const pts=[];for(let i=0;i<nb+2;i++)pts.push(inv(mel(lo)+(mel(hi)-mel(lo))*i/(nb+1)));
+ return Array.from({length:nb},(_,b)=>{const w=[];for(let i=1;i<nBins;i++){const f=i*hz;
+  let v=0;if(f>pts[b]&&f<=pts[b+1])v=(f-pts[b])/(pts[b+1]-pts[b]);else if(f>pts[b+1]&&f<pts[b+2])v=(pts[b+2]-f)/(pts[b+2]-pts[b+1]);
+  if(v>0)w.push([i,v])}return w});
+}
+function analyse(x){
+ let s=0;for(let i=0;i<x.length;i++)s+=x[i]*x[i];const rms=Math.sqrt(s/x.length);
+ A.noise=rms<A.noise?A.noise*.8+rms*.2:A.noise*1.001+1e-7;
+ const f={t:A.ctx.currentTime,rms,v:rms>Math.max(A.noise*3,.005)};
+ if(f.v){A.an.getFloatFrequencyData(A.spec);const E=new Float32Array(26);
+  A.bank.forEach((w,b)=>{let e=0;for(const [i,g] of w)e+=g*10**(A.spec[i]/10);E[b]=Math.log(e+1e-12)});
+  const m=new Float32Array(12);A.cos.forEach((r,k)=>{let c=0;for(let n=0;n<26;n++)c+=E[n]*r[n];m[k]=c});
+  f.m=m;f.p=pitch(x,A.ctx.sampleRate)}
+ return f;
+}
+function pitch(x,sr){const y=new Float32Array(x.length>>1);for(let i=0;i<y.length;i++)y[i]=(x[2*i]+x[2*i+1])/2;
+ const s2=sr/2,lo=Math.floor(s2/400),hi=Math.min(Math.ceil(s2/70),y.length-64);let r0=0;for(const v of y)r0+=v*v;if(!r0)return 0;
+ let best=0,lag=0;for(let L=lo;L<=hi;L++){let r=0;for(let i=0;i+L<y.length;i++)r+=y[i]*y[i+L];r/=r0;if(r>best){best=r;lag=L}}
+ return best>.45?s2/lag:0}
+
+/* ---------- voice matching ---------- */
+let scale=null;const emb={};
+function embed(fr){const v=fr.filter(f=>f.m);if(!v.length)return null;const mu=new Float32Array(12),sd=new Float32Array(12);
+ for(const f of v)for(let k=0;k<12;k++)mu[k]+=f.m[k]/v.length;
+ for(const f of v)for(let k=0;k<12;k++)sd[k]+=(f.m[k]-mu[k])**2/v.length;for(let k=0;k<12;k++)sd[k]=Math.sqrt(sd[k]);
+ const ps=v.filter(f=>f.p).map(f=>Math.log(f.p)).sort((a,b)=>a-b);
+ return{mu,sd,lp:ps.length>=3?ps[ps.length>>1]:null,n:v.length}}
+function refreshVoices(){const all=Object.values(voice).flat();Object.keys(emb).forEach(k=>delete emb[k]);
+ if(all.length<20){scale=null;return}
+ const e=embed(all),sg=new Float32Array(12);for(const f of all)for(let k=0;k<12;k++)sg[k]+=(f.m[k]-e.mu[k])**2/all.length;
+ const lps=all.filter(f=>f.p).map(f=>Math.log(f.p));const lm=lps.reduce((a,b)=>a+b,0)/(lps.length||1);
+ scale={m:sg.map(Math.sqrt),p:Math.sqrt(lps.reduce((a,b)=>a+(b-lm)**2,0)/(lps.length||1))||.15};
+ for(const p of M.people)if((voice[p.id]||[]).length>=20)emb[p.id]=embed(voice[p.id]);
+ renderPeople()}
+function dist(a,b){let d=0;for(let k=0;k<12;k++){d+=((a.mu[k]-b.mu[k])/scale.m[k])**2/12;d+=.4*((a.sd[k]-b.sd[k])/scale.m[k])**2/12}
+ if(a.lp!=null&&b.lp!=null)d+=2.5*((a.lp-b.lp)/scale.p)**2;return Math.sqrt(d)}
+function classify(fr,prev){if(!scale)return null;const e=embed(fr);if(!e||e.n<6)return null;
+ const r=Object.entries(emb).map(([id,p])=>({id,d:dist(e,p)})).sort((a,b)=>a.d-b.d);if(!r.length)return null;
+ let top=r[0];const pv=r.find(x=>x.id===prev);if(pv&&pv.d<top.d*1.08)top=pv; // small pull towards the last speaker
+ const other=r.find(x=>x!==top);const conf=other?other.d/(top.d+other.d):(top.d<1.5?.8:.5);return{id:top.id,conf}}
+function learn(id,fr){const v=fr.filter(f=>f.m);if(!v.length)return;(voice[id]=voice[id]||[]).push(...v);if(voice[id].length>2500)voice[id].splice(0,voice[id].length-2500);refreshVoices()}
+
+/* ---------- people ---------- */
+const savedVoices=()=>store.get('mn.voices',[]);
+function addPerson(name,role,frames){name=name.trim();if(!name)return;
+ if(M.people.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast(name+' is already added');return}
+ const p={id:uid(),name,role:role.trim(),color:nextColor()};M.people.push(p);
+ if(frames?.length){voice[p.id]=frames.map(a=>({m:Float32Array.from(a.slice(0,12)),p:a[12]}));refreshVoices()}
+ renderPeople();save()}
+function renderPeople(){
+ $('#plist').innerHTML=M.people.length?M.people.map(p=>{const n=(voice[p.id]||[]).length,ok=n>=20;
+  return `<div class="person" data-id="${p.id}"><span class="dot" style="background:${p.color}"></span>
+  <div><b>${esc(p.name)}</b></div><div class="role small">${esc(p.role)}</div>
+  <div class="vsw"><span class="vs ${ok?'ok':'no'}">${ok?'✓ Voice learned':'No voice sample'}</span><div class="bar" hidden><i></i></div></div>
+  <div class="chips"><button class="chip" data-act="sample">${ok?'Re-record':'Record sample'}</button><button class="chip ghost" data-act="del" aria-label="Remove ${esc(p.name)}">Remove</button></div></div>`}).join('')
+  :'<p class="empty">No one added yet. Add each person below (include yourself).</p>';
+ const sv=savedVoices().filter(s=>!M.people.some(p=>p.name.toLowerCase()===s.name.toLowerCase()));
+ $('#savedWrap').hidden=!sv.length;
+ $('#saved').innerHTML=sv.map((s,i)=>`<button class="chip" data-i="${savedVoices().indexOf(s)}">+ ${esc(s.name)}</button>`).join('');
+ renderWho()}
+$('#addP').onsubmit=e=>{e.preventDefault();addPerson($('#pName').value,$('#pRole').value);$('#pName').value='';$('#pRole').value='';$('#pName').focus()};
+$('#saved').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=savedVoices()[+b.dataset.i];if(s)addPerson(s.name,s.role||'',s.f)};
+$('#plist').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('.person'),id=row.dataset.id;
+ if(b.dataset.act==='del'){M.people=M.people.filter(p=>p.id!==id);delete voice[id];refreshVoices();renderPeople();save();return}
+ if(b.dataset.act==='sample')sample(id,row,b)};
+async function sample(id,row,btn){
+ if(R.on){toast('Finish the recording first');return}
+ try{await ensureMic();await A.ctx.resume()}catch(err){toast(err.message||'Microphone blocked');return}
+ const fr=[],T=10,bar=row.querySelector('.bar'),fill=bar.querySelector('i');bar.hidden=false;btn.disabled=true;
+ const t0=A.ctx.currentTime,l=f=>{if(f.m)fr.push(f)};A.listeners.add(l);
+ const tick=setInterval(()=>{const el=A.ctx.currentTime-t0;fill.style.width=Math.min(100,el/T*100)+'%';btn.textContent='Listening… '+Math.ceil(T-el)+'s'},200);
+ setTimeout(()=>{clearInterval(tick);A.listeners.delete(l);btn.disabled=false;
+  if(fr.length<40){toast('Not enough speech heard. Try again a little closer to the mic.');renderPeople();return}
+  voice[id]=fr;refreshVoices();const p=person(id);toast('Learned '+p.name+"'s voice");
+  const list=savedVoices().filter(s=>s.name.toLowerCase()!==p.name.toLowerCase());
+  list.unshift({name:p.name,role:p.role,f:fr.slice(0,400).map(f=>[...Array.from(f.m,v=>+v.toFixed(2)),Math.round(f.p)])});
+  store.set('mn.voices',list.slice(0,40));save()},T*1000)}
+$('#mTitle').oninput=e=>{M.title=e.target.value;save()};$('#mDate').oninput=e=>{M.date=e.target.value;save()};
+$('#toRec').onclick=()=>{if(!M.people.length){toast('Add at least one person');$('#pName').focus();return}
+ if(!$('#consent').checked){toast('Please confirm everyone knows they are being recorded');return}go('record')};
+
+/* ---------- recording ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const R={on:false,paused:false,acc:0,resumeAt:0,rec:null,chunks:[],sr:null,ph:null,lastFinal:0,buf:[],audio:null,interim:''};
+const mtime=()=>R.acc+(R.on&&!R.paused&&A.ctx?A.ctx.currentTime-R.resumeAt:0);
+if(!SR)$('#srNote').textContent='This browser has no live speech-to-text, so the audio is recorded but no transcript appears. Use Chrome or Edge for transcripts.';
+function onFrame(f){if(R.on&&!R.paused){R.buf.push(f);if(R.buf.length>3000)R.buf.splice(0,500)}
+ lvl.v=Math.min(100,f.rms*900)}
+const lvl={v:0};
+setInterval(()=>{$('#lvl').style.width=lvl.v+'%';lvl.v*=.6;$('#clock').textContent=fmt(mtime());
+ if(R.on&&!R.paused){const now=A.ctx.currentTime,c=classify(R.buf.filter(f=>f.t>now-1.5),live.id);live.id=c?.id||null;
+  document.querySelectorAll('#who div').forEach(d=>d.classList.toggle('talk',d.dataset.id===live.id))}},250);
+const live={id:null};
+function renderWho(){$('#who').innerHTML=M.people.map(p=>`<div data-id="${p.id}" style="color:${p.color}"><span class="dot" style="background:${p.color}"></span><b>${esc(p.name)}</b><span class="small">${emb[p.id]?'':'no sample'}</span></div>`).join('')}
+function setState(t,on){$('#stateTx').textContent=t;$('#state').classList.toggle('live',!!on)}
+$('#recBtn').onclick=async()=>{
+ if(R.on&&R.paused)return resume();if(R.on)return;
+ if(!M.people.length||!$('#consent').checked){go('people');toast('Add people and confirm consent first');return}
+ startRecog(); // must start inside the click
+ try{await ensureMic();await A.ctx.resume()}catch(err){R.on=false;try{R.sr?.abort()}catch{}setState('Microphone blocked: '+(err.message||err.name));return}
+ R.on=true;R.paused=false;R.resumeAt=A.ctx.currentTime;R.acc=M.dur||0;R.lastFinal=A.ctx.currentTime;A.listeners.add(onFrame);
+ try{R.chunks=[];R.rec=new MediaRecorder(A.stream);R.rec.ondataavailable=e=>e.data.size&&R.chunks.push(e.data);R.rec.start(1000)}catch{R.rec=null}
+ $('#recBtn').textContent='● Live';$('#recBtn').disabled=true;$('#pauseBtn').disabled=false;$('#stopBtn').disabled=false;setState('Recording',true)};
+function startRecog(){if(!SR)return;const r=new SR();R.sr=r;r.lang=store.get('mn.lang','en-NZ');r.continuous=true;r.interimResults=true;
+ r.onresult=e=>{const now=A.ctx?A.ctx.currentTime:0;let interim='';
+  for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i],txt=res[0].transcript.trim();if(!txt)continue;
+   if(R.ph==null)R.ph={at:mtime(),ct:Math.max(R.lastFinal,now-1.2)};
+   if(res.isFinal){addLine(txt,R.buf.filter(f=>f.t>=R.ph.ct-.3&&f.t<=now),R.ph.at);R.lastFinal=now;R.ph=null}else interim+=txt+' '}
+  R.interim=interim.trim();renderInterim()};
+ r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('#srNote').textContent='Live transcription was blocked by the browser. Audio is still recording.';R.sr=null}};
+ r.onend=()=>{if(R.sr===r&&R.on&&!R.paused)setTimeout(()=>{try{r.start()}catch{}},200)};
+ try{r.start()}catch{}}
+function pause(){if(!R.on||R.paused)return;R.acc=mtime();R.paused=true;try{R.sr?.stop()}catch{};try{R.rec?.pause()}catch{}
+ $('#pauseBtn').textContent='Resume';$('#recBtn').textContent='Paused';setState('Paused')}
+function resume(){R.paused=false;R.resumeAt=A.ctx.currentTime;R.lastFinal=A.ctx.currentTime;startRecog();try{R.rec?.resume()}catch{}
+ $('#pauseBtn').textContent='Pause';$('#recBtn').textContent='● Live';setState('Recording',true)}
+$('#pauseBtn').onclick=()=>R.paused?resume():pause();
+$('#stopBtn').onclick=()=>{if(!R.on)return;M.dur=mtime();R.on=false;R.paused=false;const s=R.sr;R.sr=null;try{s?.stop()}catch{}
+ A.listeners.delete(onFrame);R.interim='';renderInterim();
+ if(R.rec&&R.rec.state!=='inactive'){R.rec.onstop=()=>{const b=new Blob(R.chunks,{type:R.rec.mimeType||'audio/webm'});
+  if(R.audio)URL.revokeObjectURL(R.audio);R.audio=URL.createObjectURL(b);$('#player').src=R.audio;$('#audioDl').href=R.audio;
+  $('#audioDl').download=(M.title||'meeting').replace(/[^\w-]+/g,'-')+(b.type.includes('mp4')?'.m4a':'.webm');$('#audioCard').hidden=false};R.rec.stop()}
+ $('#recBtn').textContent='Continue';$('#recBtn').disabled=false;$('#pauseBtn').disabled=true;$('#pauseBtn').textContent='Pause';$('#stopBtn').disabled=true;
+ setState('Finished');save();go('notes');if(M.lines.length&&!M.notes)makeNotes()};
+
+/* ---------- transcript ---------- */
+function addLine(text,fr,at){const last=M.lines[M.lines.length-1];const c=classify(fr,last?.spk);
+ const L={id:uid(),t:at,spk:c?c.id:(last?.spk||M.people[0]?.id||''),conf:c?c.conf:.4,text,manual:false};
+ lineFr[L.id]=fr;M.lines.push(L);
+ const tx=$('#tx'),stick=tx.scrollTop+tx.clientHeight>=tx.scrollHeight-40;
+ tx.querySelector('.empty')?.remove();tx.querySelector('.interim')?.remove();tx.insertAdjacentHTML('beforeend',lineHTML(L));renderInterim();
+ if(stick)tx.scrollTop=tx.scrollHeight;save()}
+function lineHTML(L){const p=person(L.spk);return `<div class="line" data-id="${L.id}"><time data-t="${L.t}">${fmt(L.t)}</time>
+ <select class="${L.conf<.56&&!L.manual?'unsure':''}" style="color:${p?.color||'inherit'};border-color:${p?.color||'var(--line)'}" aria-label="Speaker" title="${L.manual?'Set by you':'Matched by voice'+(L.conf<.56?' (unsure)':'')}">
+ ${M.people.map(q=>`<option value="${q.id}"${q.id===L.spk?' selected':''}>${esc(q.name)}</option>`).join('')}<option value=""${!p?' selected':''}>Unknown</option></select>
+ <div class="t" contenteditable="true" spellcheck="true">${esc(L.text)}</div></div>`}
+function renderTx(){const tx=$('#tx');tx.innerHTML=M.lines.length?M.lines.map(lineHTML).join(''):'<p class="empty">The transcript appears here as people speak. Click a name to correct it, or click any text to edit it.</p>';renderInterim()}
+function renderInterim(){const tx=$('#tx');let el=tx.querySelector('.interim');
+ if(!R.interim){el?.remove();return}
+ if(!el){tx.querySelector('.empty')?.remove();tx.insertAdjacentHTML('beforeend','<div class="line interim"><time></time><span class="small">listening…</span><div class="t"></div></div>');el=tx.querySelector('.interim')}
+ el.querySelector('.t').textContent=R.interim;el.querySelector('time').textContent=fmt(mtime())}
+document.addEventListener('change',e=>{const s=e.target.closest('.line select');if(!s)return;const id=s.closest('.line').dataset.id,L=M.lines.find(l=>l.id===id);
+ L.spk=s.value;L.manual=true;L.conf=1;
+ if(s.value&&lineFr[id]){learn(s.value,lineFr[id]);
+  let n=0;for(const o of M.lines)if(!o.manual&&lineFr[o.id]&&o.id!==id){const c=classify(lineFr[o.id]);if(c&&c.id!==o.spk){o.spk=c.id;o.conf=c.conf;n++}}
+  if(n)toast('Updated '+n+' other line'+(n>1?'s':'')+' using that voice')}
+ renderTx();if($('#notes').classList.contains('on'))renderNotes();M.notes&&(M.notes.stale=true);save()});
+document.addEventListener('focusout',e=>{const t=e.target.closest?.('.line:not(.interim) .t');if(!t)return;const L=M.lines.find(l=>l.id===t.closest('.line').dataset.id);
+ if(L&&L.text!==t.textContent.trim()){L.text=t.textContent.trim();M.notes&&(M.notes.stale=true);save();if($('#notes').classList.contains('on'))renderNotes()}});
+document.addEventListener('click',e=>{const t=e.target.closest('.line time[data-t]');if(t&&R.audio){const p=$('#player');p.currentTime=+t.dataset.t;p.play().catch(()=>{})}});
+
+/* ---------- notes ---------- */
+const nameOf=id=>person(id)?.name||'Unknown';
+const SCHEMA={type:'object',additionalProperties:false,required:['summary','key_points','decisions','action_items','contributions','open_questions'],properties:{
+ summary:{type:'string'},key_points:{type:'array',items:{type:'string'}},decisions:{type:'array',items:{type:'string'}},
+ action_items:{type:'array',items:{type:'object',additionalProperties:false,required:['task','owner','due','priority'],properties:{task:{type:'string'},owner:{type:'string'},due:{type:'string'},priority:{type:'string',enum:['high','medium','low']}}}},
+ contributions:{type:'array',items:{type:'object',additionalProperties:false,required:['name','points'],properties:{name:{type:'string'},points:{type:'string'}}}},
+ open_questions:{type:'array',items:{type:'string'}}}};
+const SYS=`You write clear, accurate meeting notes for a New Zealand school. Use New Zealand English spelling.
+The transcript came from live speech recognition, so expect small mis-hearings; read for meaning. Speaker names were matched automatically by voice and may occasionally be wrong; if the context clearly shows a different speaker (for example someone answering their own name), trust the context.
+- summary: 2-4 short paragraphs (separate with a blank line) covering purpose, main discussion and outcomes.
+- key_points: the important points raised, one sentence each.
+- decisions: only things the group actually agreed or decided.
+- action_items: every commitment or task. owner must be one attendee's name exactly as listed, or "Unassigned". due is the deadline as said (e.g. "Friday", "end of term") or "" if none. priority high/medium/low by urgency.
+- contributions: one entry per attendee who spoke: a sentence on what they contributed.
+- open_questions: unresolved questions or items to revisit.
+Never invent facts, names, dates or tasks that are not in the transcript. Use empty arrays where nothing applies.`;
+async function makeNotes(){
+ if(!M.lines.length){toast('There is no transcript yet');return}
+ const key=store.get('mn.key','');if(!key){M.notes={...localNotes(),by:'local'};save();renderNotes();return}
+ $('#sumBtn').disabled=true;$('#sumNote').textContent='Writing notes with Claude…';
+ const tx=M.lines.map(l=>`[${fmt(l.t)}] ${nameOf(l.spk)}: ${l.text}`).join('\n');
+ const content=`Meeting: ${M.title||'Untitled meeting'}\nDate: ${M.date}\nLength: ${fmt(M.dur)}\nAttendees:\n${M.people.map(p=>'- '+p.name+(p.role?' ('+p.role+')':'')).join('\n')}\n\n<transcript>\n${tx}\n</transcript>`;
+ let Anthropic;
+ try{({default:Anthropic}=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.8.0/+esm'))}
+ catch{fail('Could not load the Claude library. Check your internet connection.');return}
+ try{const client=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
+  const msg=await client.beta.messages.stream({model:'claude-opus-5-5',max_tokens:32000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+   output_config:{effort:'medium',format:{type:'json_schema',schema:SCHEMA}},system:SYS,messages:[{role:'user',content}]}).finalMessage();
+  if(msg.stop_reason==='refusal'){fail('Claude declined to summarise this transcript. Basic notes are shown instead.',true);return}
+  const text=msg.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+  M.notes={...JSON.parse(text),by:'ai'};save();$('#sumNote').textContent='Notes written by Claude. Check them before sharing.';
+ }catch(err){
+  if(err instanceof Anthropic.AuthenticationError)fail('Your API key was not accepted. Check it in Settings.',true);
+  else if(err instanceof Anthropic.RateLimitError)fail('Claude is busy right now. Wait a minute and press Make notes again.',true);
+  else if(err instanceof Anthropic.APIConnectionError)fail('Could not reach Claude. Check your internet connection.',true);
+  else if(err instanceof Anthropic.APIError)fail('Claude returned an error ('+(err.status||'?')+'): '+err.message,true);
+  else fail('Something went wrong while reading the notes: '+(err.message||err),true);return}
+ finally{$('#sumBtn').disabled=false}
+ renderNotes()}
+function fail(t,local){$('#sumNote').textContent=t;$('#sumBtn').disabled=false;if(local&&!M.notes){M.notes={...localNotes(),by:'local'};save()}renderNotes();$('#nBanner').innerHTML=`<div class="banner err">${esc(t)}</div>`}
+function localNotes(){
+ const words=talk(),sents=M.lines.map(l=>({who:nameOf(l.spk),text:l.text}));
+ const DUE=/\b(today|tomorrow|tonight|by (?:the )?(?:end of )?(?:next )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|term|month|lunch|break)|next (?:week|term|month|monday|tuesday|wednesday|thursday|friday)|this (?:week|afternoon|term))\b/i;
+ const ACT=/\b(i'll|i will|i can|we need to|we should|you need to|can you|could you|please|action|follow up|to do|make sure|will (?:send|email|book|check|organise|organize|share|write|bring|print|update|call|ask))\b/i;
+ const DEC=/\b(we(?:'ve| have)? (?:agreed|decided)|let's go with|we'll go with|decision|agreed|settled on)\b/i;
+ const action_items=sents.filter(s=>ACT.test(s.text)).map(s=>{const named=M.people.find(p=>new RegExp('\\b'+p.name.split(' ')[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(s.text));
+  const owner=/\b(i'll|i will|i can)\b/i.test(s.text)?s.who:(named?.name||'Unassigned');return{task:s.text,owner,due:(s.text.match(DUE)||[''])[0],priority:DUE.test(s.text)?'high':'medium'}});
+ const decisions=sents.filter(s=>DEC.test(s.text)).map(s=>s.text+' ('+s.who+')');
+ const open_questions=sents.filter(s=>/\?\s*$|^(what|how|why|when|who|should|could)\b/i.test(s.text)).map(s=>s.text).slice(0,8);
+ const top=Object.entries(words).sort((a,b)=>b[1]-a[1]);const total=top.reduce((a,b)=>a+b[1],0)||1;
+ const summary=`${M.title||'This meeting'} ran for ${fmt(M.dur)} with ${M.people.map(p=>p.name).join(', ')}. ${top.length?top.map(([n,w])=>`${n} spoke ${Math.round(w/total*100)}% of the time`).join(', ')+'.':''}\n\nThese are basic notes made on this device by picking out sentences with tasks, decisions and questions. Add a Claude API key in Settings for a full written summary.`;
+ const key_points=[...sents].filter(s=>s.text.split(' ').length>9).sort((a,b)=>b.text.length-a.text.length).slice(0,6).map(s=>s.text);
+ return{summary,key_points,decisions,action_items,contributions:top.map(([name,w])=>({name,points:`${w} words spoken.`})),open_questions}}
+function talk(){const w={};for(const l of M.lines){const n=nameOf(l.spk);w[n]=(w[n]||0)+l.text.split(/\s+/).filter(Boolean).length}return w}
+const list=a=>a?.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="small">None recorded.</p>';
+function renderNotes(){const N=M.notes;
+ $('#sumBtn').textContent=N?'Remake notes':'Make notes';
+ $('#nBanner').innerHTML=N?.stale?'<div class="banner">The transcript has changed since these notes were made. Press <b>Remake notes</b> to update them.</div>':N?.by==='local'&&!store.get('mn.key','')?'<div class="banner">Basic notes. Add a Claude API key in <b>Settings</b> for an AI-written summary and smarter action points.</div>':'';
+ const w=talk(),tot=Object.values(w).reduce((a,b)=>a+b,0)||1;
+ $('#talk').innerHTML=Object.keys(w).length?Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([n,v])=>{const c=M.people.find(p=>p.name===n)?.color||'var(--muted)';
+  return `<div class="talkrow"><div><span>${esc(n)}</span><span>${Math.round(v/tot*100)}%</span></div><div class="bar"><i style="width:${v/tot*100}%;background:${c}"></i></div></div>`}).join(''):'<p class="small">Nobody yet.</p>';
+ const head=`<h1 style="margin-bottom:4px">${esc(M.title||'Untitled meeting')}</h1><p class="small" style="margin:0 0 22px">${esc(new Date(M.date+'T12:00').toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))} · ${fmt(M.dur)} · ${M.people.map(p=>esc(p.name)+(p.role?' ('+esc(p.role)+')':'')).join(', ')}</p>`;
+ const txh=`<h2>Full transcript</h2>${M.lines.length?`<table><tbody>${M.lines.map(l=>`<tr><td class="due small">${fmt(l.t)}</td><td class="due"><b style="color:${person(l.spk)?.color||'inherit'}">${esc(nameOf(l.spk))}</b></td><td>${esc(l.text)}</td></tr>`).join('')}</tbody></table>`:'<p class="small">No transcript.</p>'}`;
+ if(!N){$('#nMain').innerHTML=M.lines.length?head+'<p class="empty">Press <b>Make notes</b> to write the summary and action points.</p>'+txh:'<p class="empty">Record a meeting, then press <b>Finish</b> to make the notes.</p>';return}
+ $('#nMain').innerHTML=head+`<h2>Summary</h2>${N.summary.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}
+ <h2>Action points</h2>${N.action_items.length?`<table><thead><tr><th>Task</th><th>Who</th><th>When</th><th>Priority</th></tr></thead><tbody>${N.action_items.map(a=>`<tr><td>${esc(a.task)}</td><td><b>${esc(a.owner)}</b></td><td class="due">${esc(a.due||'—')}</td><td class="pr"><b class="${esc(a.priority)}">${esc(a.priority)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="small">No action points found.</p>'}
+ <h2>Decisions</h2>${list(N.decisions)}<h2>Key points</h2>${list(N.key_points)}
+ <h2>Who said what</h2>${N.contributions.length?'<ul>'+N.contributions.map(c=>`<li><b>${esc(c.name)}:</b> ${esc(c.points)}</li>`).join('')+'</ul>':'<p class="small">None recorded.</p>'}
+ <h2>Open questions</h2>${list(N.open_questions)}`+txh}
+function markdown(){const N=M.notes,L=[`# ${M.title||'Untitled meeting'}`,`${M.date} · ${fmt(M.dur)}`,`Attendees: ${M.people.map(p=>p.name+(p.role?' ('+p.role+')':'')).join(', ')}`,''];
+ if(N){L.push('## Summary',N.summary,'','## Action points',...(N.action_items.length?N.action_items.map(a=>`- [ ] ${a.task} — **${a.owner}**${a.due?' (by '+a.due+')':''} [${a.priority}]`):['- None']),'',
+  '## Decisions',...(N.decisions.length?N.decisions.map(d=>'- '+d):['- None']),'','## Key points',...N.key_points.map(d=>'- '+d),'',
+  '## Who said what',...N.contributions.map(c=>`- **${c.name}:** ${c.points}`),'','## Open questions',...(N.open_questions.length?N.open_questions.map(d=>'- '+d):['- None']),'')}
+ L.push('## Full transcript',...M.lines.map(l=>`[${fmt(l.t)}] **${nameOf(l.spk)}:** ${l.text}`));return L.join('\n')}
+$('#sumBtn').onclick=()=>makeNotes();
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(markdown());toast('Copied to clipboard')}catch{toast('Copy was blocked by the browser')}};
+$('#dlBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([markdown()],{type:'text/markdown'}));a.download=(M.title||'meeting-notes').replace(/[^\w-]+/g,'-')+'-'+M.date+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$('#printBtn').onclick=()=>{try{window.print()}catch{toast('Printing is not available here')}};
+
+/* ---------- saving, history, settings ---------- */
+function save(){clearTimeout(save.t);save.t=setTimeout(()=>{if(!M.lines.length&&!M.title)return;
+ const all=store.get('mn.meetings',[]).filter(m=>m.id!==M.id);all.unshift(M);store.set('mn.meetings',all.slice(0,30));store.set('mn.current',M.id)},400)}
+function load(m){if(R.on){toast('Finish the recording first');return}M=m;Object.keys(voice).forEach(k=>delete voice[k]);
+ for(const p of M.people){const s=savedVoices().find(v=>v.name.toLowerCase()===p.name.toLowerCase());if(s)voice[p.id]=s.f.map(a=>({m:Float32Array.from(a.slice(0,12)),p:a[12]}))}
+ refreshVoices();$('#mTitle').value=M.title;$('#mDate').value=M.date;renderPeople();renderTx();$('#audioCard').hidden=true;R.audio=null}
+$('#histBtn').onclick=()=>{const all=store.get('mn.meetings',[]);
+ $('#hist').innerHTML=all.length?all.map(m=>`<div data-id="${esc(m.id)}"><span><b>${esc(m.title||'Untitled meeting')}</b><br><span class="small">${esc(m.date)} · ${m.lines.length} lines</span></span><button class="chip" value="" data-a="open">Open</button><button class="chip ghost" value="" data-a="del">Delete</button></div>`).join(''):'<p class="small">No saved meetings yet. Meetings save automatically in this browser (audio is not saved).</p>';
+ $('#histDlg').showModal()};
+$('#hist').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const id=b.closest('[data-id]').dataset.id,all=store.get('mn.meetings',[]);
+ if(b.dataset.a==='del'){store.set('mn.meetings',all.filter(m=>m.id!==id));b.closest('[data-id]').remove();return}
+ const m=all.find(x=>x.id===id);if(m){load(m);$('#histDlg').close();go(m.notes||m.lines.length?'notes':'people')}};
+$('#newMtg').onclick=()=>{if(R.on){toast('Finish the recording first');return}load(fresh());$('#consent').checked=false;go('people')};
+$('#setBtn').onclick=()=>{$('#key').value=store.get('mn.key','');$('#lang').value=store.get('mn.lang','en-NZ');$('#setDlg').showModal()};
+$('#saveSet').onclick=()=>{store.set('mn.key',$('#key').value.trim());store.set('mn.lang',$('#lang').value);toast('Settings saved');if($('#notes').classList.contains('on'))renderNotes()};
+
+/* ---------- start ---------- */
+const cur=store.get('mn.meetings',[]).find(m=>m.id===store.get('mn.current',''));
+if(cur&&!cur.notes)load(cur);else{$('#mDate').value=M.date;renderPeople()}
+}
+</script>
+</body>
+</html>
