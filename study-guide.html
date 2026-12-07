@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mrs Cole’s Everything Study Guide | St Peter’s</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- STP brand tokens (matched to Mrs Cole’s science sites) ---------- */
+:root{
+  --navy:#04142f; --navy-2:#0b2350; --red:#d2232a; --red-dark:#a8141b; --blue:#0277bd; --ivory:#f3f0e8;
+  --paper:#f6f5f1; --surface:#ffffff; --ink:#14203a; --muted:#56607a; --line:#d9dce4;
+  --ok:#1d7a43; --bad:#b3261e; --amber:#c55a11; --accent2:var(--blue); --soft:#f3f0e8;
+  --a:#0b2350; --m:#0277bd; --e:#d2232a; --a-bg:#eef0f5; --m-bg:#e6f1f9; --e-bg:#fbeaea;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --body:"Merriweather",Georgia,"Times New Roman",serif;
+  color-scheme:light; box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --paper:#070f22; --surface:#0f1b36; --ink:#e9ecf3; --muted:#a7b0c6; --line:#24335a;
+  --ok:#5fd18f; --bad:#ff8a80; --amber:#f0a060; --accent2:#5cb8f0; --soft:#13224a;
+  --a:#a7b0c6; --m:#5cb8f0; --e:#ff6b70; --a-bg:#16244a; --m-bg:#0f2a45; --e-bg:#3a1a22;}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#070f22; --surface:#0f1b36; --ink:#e9ecf3; --muted:#a7b0c6; --line:#24335a;
+  --ok:#5fd18f; --bad:#ff8a80; --amber:#f0a060; --accent2:#5cb8f0; --soft:#13224a;
+  --a:#a7b0c6; --m:#5cb8f0; --e:#ff6b70; --a-bg:#16244a; --m-bg:#0f2a45; --e-bg:#3a1a22;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.7}
+a{color:var(--accent2)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+h4{font-size:1.02rem;font-weight:700}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.3em}
+li{margin:.2em 0}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+.topbar-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.55rem 1rem}
+.brandlink{display:flex;align-items:center;gap:.5rem;font-family:var(--display);font-weight:600;font-size:1.05rem;color:#fff;text-decoration:none;white-space:nowrap}
+.brandlink svg{width:26px;height:28px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:4px;padding:.3rem .7rem;font:600 .9rem var(--display);cursor:pointer}
+nav.main{margin-left:auto;display:flex;flex-wrap:wrap;gap:.1rem;align-items:center}
+nav.main a{color:#fff;text-decoration:none;font:500 .86rem var(--display);padding:.45rem .55rem;border-bottom:4px solid transparent}
+nav.main a:hover{background:rgba(255,255,255,.12)}
+.themebtn{font:600 .8rem var(--display);background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:4px;padding:.3rem .6rem;cursor:pointer;margin-left:.4rem}
+@media (max-width:1320px){
+  .menu-btn{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--blue);flex-direction:column;align-items:stretch;padding:.5rem 1rem 1rem}
+  nav.main.open{display:flex}
+}
+/* hero */
+.hero{background:var(--navy);color:var(--ivory);border-bottom:6px solid var(--red)}
+.hero-inner{max-width:1240px;margin:0 auto;padding:3rem 1.2rem 3.2rem;display:grid;grid-template-columns:auto 1fr;gap:2.2rem;align-items:center}
+.crest{width:150px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;color:#fff}
+.hero h1 .yr{display:block;font-size:.38em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffb3b6;margin-top:.6em}
+.hero p{max-width:760px;font-size:1.05rem}
+.motto{font-family:var(--display);font-style:italic;letter-spacing:.12em;color:#ffb3b6;font-size:.9rem;margin-top:1.2rem}
+.btn{display:inline-block;font:700 .9rem var(--display);background:var(--red);color:#fff;text-decoration:none;padding:.7rem 1.2rem;border-radius:4px;border:2px solid var(--red);cursor:pointer}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.btn.small{padding:.45rem .8rem;font-size:.82rem}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line[aria-pressed="true"],.btn.line.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+@media (max-width:700px){.hero-inner{grid-template-columns:1fr}.crest{width:100px}}
+/* layout */
+main{max-width:1240px;margin:0 auto;padding:0 1.2rem 3rem}
+section.block{padding:3.2rem 0 1rem;border-bottom:1px solid var(--line)}
+.kicker{font:700 .78rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:.4rem}
+.lead{font-size:1.08rem;max-width:860px;color:var(--ink)}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:1.2rem 1.25rem}
+.card.red{border-top-color:var(--red)}
+.card.navy{border-top-color:var(--navy-2)}
+.card.green{border-top-color:var(--ok)}
+.card.amber{border-top-color:var(--amber)}
+.card h3{margin-bottom:.4rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.tag{display:inline-block;font:700 .7rem var(--display);letter-spacing:.06em;text-transform:uppercase;padding:.18rem .5rem;border-radius:3px;background:var(--soft);color:var(--ink);margin:0 .3rem .3rem 0}
+.tag.high{background:#e3f3e8;color:#14562f}.tag.mod{background:#fff1e0;color:#7a3a05}.tag.low{background:#fbeaea;color:#8a1219}
+:root[data-theme="dark"] .tag.high,:root[data-theme="dark"] .tag.mod,:root[data-theme="dark"] .tag.low{filter:brightness(.95)}
+.callout{background:var(--soft);border-left:5px solid var(--red);padding:1rem 1.2rem;border-radius:4px;margin:1.2rem 0}
+.callout.blue{border-left-color:var(--blue)}
+.callout strong:first-child{font-family:var(--display)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:.6rem 0}
+details summary{cursor:pointer;font:700 1rem var(--display);padding:.9rem 1.1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--red);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details .inner{padding:0 1.1rem 1rem}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.6rem .7rem;text-align:left;vertical-align:top}
+th{font-family:var(--display);background:var(--navy-2);color:#fff;font-size:.85rem}
+.tablewrap{overflow-x:auto;margin:1rem 0}
+.ame{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.ame > div{border-radius:6px;padding:1rem;border:1px solid var(--line)}
+.ame .a{background:var(--a-bg);border-top:4px solid var(--a)}
+.ame .m{background:var(--m-bg);border-top:4px solid var(--m)}
+.ame .e{background:var(--e-bg);border-top:4px solid var(--e)}
+.ame h4{margin-bottom:.3rem}
+@media (max-width:800px){.ame{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:.2rem 0 .6rem 2.6rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--red);color:#fff;font:800 .9rem/1.9rem var(--display);text-align:center}
+.big{font:800 2.4rem var(--display);color:var(--red);line-height:1}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.tabpanel{display:none}.tabpanel.on{display:block}
+/* forms */
+label{font:600 .88rem var(--display);display:block;margin-bottom:.25rem}
+input,select,textarea{font:inherit;font-size:.95rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);width:100%}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin-bottom:1rem}
+/* checklist */
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.check input{width:auto;margin-top:.35rem;accent-color:var(--red)}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:.4rem 0 1rem}
+.meter span{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+/* timer */
+.timer{font:800 clamp(3rem,9vw,5.5rem) var(--display);text-align:center;color:var(--ink);letter-spacing:.02em}
+.timer-mode{text-align:center;font:700 .9rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+/* quiz */
+.qopts{display:grid;gap:.5rem;margin:.8rem 0}
+.qopts button{text-align:left;font:inherit;font-size:.95rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);cursor:pointer}
+.qopts button:hover{border-color:var(--blue)}
+.qopts button.right{background:#e3f3e8;border-color:var(--ok);color:#14562f}
+.qopts button.wrong{background:#fbeaea;border-color:var(--bad);color:#8a1219}
+.feedback{min-height:1.5em;font-size:.95rem}
+/* planner output */
+.plan-week{margin:1rem 0}
+.plan-week h4{background:var(--navy-2);color:#fff;padding:.5rem .8rem;border-radius:5px 5px 0 0;margin:0;font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.plan-days{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-top:0;background:var(--surface)}
+.plan-days > div{padding:.5rem;border-right:1px solid var(--line);font-size:.8rem;min-height:90px}
+.plan-days > div:last-child{border-right:0}
+.plan-days b{font-family:var(--display);display:block;font-size:.75rem;color:var(--muted);margin-bottom:.2rem}
+.chip{display:block;border-radius:3px;padding:.15rem .35rem;margin:.15rem 0;font-size:.76rem;line-height:1.35;background:var(--soft)}
+.chip.learn{border-left:3px solid var(--blue)}.chip.ret{border-left:3px solid var(--ok)}.chip.exam{border-left:3px solid var(--red)}.chip.rest{border-left:3px solid var(--amber);font-style:italic}
+@media (max-width:760px){.plan-days{grid-template-columns:1fr}.plan-days > div{border-right:0;border-bottom:1px solid var(--line);min-height:0}}
+.legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.82rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:.3rem;border-radius:2px;vertical-align:middle}
+.legend .l1::before{background:var(--blue)}.legend .l2::before{background:var(--ok)}.legend .l3::before{background:var(--red)}.legend .l4::before{background:var(--amber)}
+footer{background:var(--navy);color:var(--ivory);border-top:6px solid var(--red);margin-top:2rem}
+footer .inner{max-width:1240px;margin:0 auto;padding:1.4rem 1.2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font:500 .85rem var(--display)}
+footer a{color:#ffb3b6}
+@media print{
+  .topbar,.hero .row,.noprint,footer{display:none!important}
+  .hero{background:#fff;color:#000;border:0}.hero h1{color:#000}
+  details{break-inside:avoid}details .inner{display:block}
+  section.block{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brandlink" href="#top">
+      <svg viewBox="0 0 200 210" aria-hidden="true"><path d="M10 8h180v92c0 55-40 86-90 104C50 186 10 155 10 100Z" fill="#f3f0e8"/><path d="M20 18h160v82c0 47-34 74-80 90C54 174 20 147 20 100Z" fill="#d2232a"/><text x="100" y="112" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="46" fill="#fff">STP</text></svg>
+      Everything Study Guide
+    </a>
+    <button class="menu-btn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <a href="#strategies">How to learn</a>
+      <a href="#environment">Study space</a>
+      <a href="#questions">Reading questions</a>
+      <a href="#answers">Writing answers</a>
+      <a href="#planning">Study planning</a>
+      <a href="#planner">Planner</a>
+      <a href="#focus">Focus timer</a>
+      <a href="#examday">Exam day</a>
+      <a href="#wellbeing">Wellbeing</a>
+      <button class="themebtn" id="themebtn" type="button">Light / dark</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="crest">
+      <svg viewBox="0 0 200 210" role="img" aria-label="St Peter’s School, Cambridge shield"><path d="M10 8h180v92c0 55-40 86-90 104C50 186 10 155 10 100Z" fill="#f3f0e8"/><path d="M20 18h160v82c0 47-34 74-80 90C54 174 20 147 20 100Z" fill="#d2232a"/><text x="100" y="112" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="46" fill="#fff">STP</text></svg>
+    </div>
+    <div>
+      <h1>Mrs Cole’s Everything Study Guide<span class="yr">St Peter’s School, Cambridge · Years 8–13</span></h1>
+      <p>This guide covers how memory works, how to set up your study space, how to work out what a question is asking, how to write answers that earn the marks, and how to plan your study from Year 8 through to NCEA Level 3 and Cambridge A Level. Each tip is based on learning-science research, and I’ve tested them in real classrooms.</p>
+      <div class="row"><a class="btn" href="#strategies">Start here</a><a class="btn ghost" href="#planner">Build my study plan</a><a class="btn ghost" href="#questions">Decode a question</a></div>
+      <p class="motto">Structa Saxo</p>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+<!-- ============ THE SHORT VERSION ============ -->
+<section class="block" id="short">
+  <div class="kicker">The short version</div>
+  <h2>Six habits matter more than everything else</h2>
+  <p class="lead">If you only read one part of this guide, read this. Decades of research on memory and learning keep pointing to the same few habits. Students who do these things get better results than students who just study for longer.</p>
+  <div class="grid g3">
+    <div class="card red"><div class="big">1</div><h3>Test yourself</h3><p>Close the book and try to remember it. Rereading notes feels productive but does very little. Pulling the information back out of your memory is what makes it stick.</p></div>
+    <div class="card"><div class="big">2</div><h3>Space it out</h3><p>Five 30-minute sessions across two weeks beat one 2½-hour cram the night before. Forgetting a little between sessions is part of how learning works.</p></div>
+    <div class="card navy"><div class="big">3</div><h3>Mix it up</h3><p>Practise different types of questions in one session. It feels harder, but it teaches you to recognise <em>which</em> method each question needs, and that is exactly what an exam tests.</p></div>
+    <div class="card green"><div class="big">4</div><h3>Ask “why?” and “how?”</h3><p>Explain ideas in your own words and link them to things you already know. This is what turns an Achieved answer into a Merit or Excellence answer.</p></div>
+    <div class="card amber"><div class="big">5</div><h3>Sleep</h3><p>Your brain stores the day’s learning while you sleep. Teenagers need about 8–10 hours. An all-nighter makes you forget more than it helps you learn.</p></div>
+    <div class="card red"><div class="big">6</div><h3>Phone in another room</h3><p>Even a phone that is face-down and on silent takes some of your attention. Put it in a different room, not just in your pocket.</p></div>
+  </div>
+</section>
+
+<!-- ============ STRATEGIES ============ -->
+<section class="block" id="strategies">
+  <div class="kicker">How to learn</div>
+  <h2>Study strategies, ranked by evidence</h2>
+  <p class="lead">Not all study methods are equal. The ratings below follow large reviews of learning research (for example, Dunlosky and colleagues, 2013, and the work of the Learning Scientists). <span class="tag high">High</span> means strong evidence across many ages and subjects. <span class="tag low">Low</span> means students use it a lot but it does little on its own.</p>
+
+  <h3 style="margin-top:1.5rem">The strategies that work</h3>
+  <details open><summary>Retrieval practice (self-testing) <span class="tag high">High</span></summary><div class="inner">
+    <p><strong>What it is:</strong> bringing information back from memory without looking at it.</p>
+    <p><strong>Why it works:</strong> each time you remember something, the memory gets stronger and easier to find next time. It also shows you what you <em>don’t</em> know before the exam does.</p>
+    <h4>Try it</h4>
+    <ul>
+      <li><strong>Brain dump:</strong> write everything you remember about a topic on a blank page for 10 minutes. Then check your notes and fill the gaps in a different colour pen.</li>
+      <li><strong>Flashcards done properly:</strong> say the answer out loud <em>before</em> you flip the card. Put cards you get wrong back near the front of the pile. Keep going until you have got each card right three times, on different days.</li>
+      <li><strong>Past papers and practice questions:</strong> these are the best kind of retrieval because they also train you on the exam format.</li>
+      <li><strong>Teach it:</strong> explain the topic to a family member, a friend or your pet without looking at your notes.</li>
+      <li><strong>Question your notes:</strong> write questions in the margin of your notes (Cornell style), cover the notes, and answer the questions.</li>
+    </ul>
+  </div></details>
+  <details><summary>Spaced practice <span class="tag high">High</span></summary><div class="inner">
+    <p><strong>What it is:</strong> coming back to the same material several times, with gaps in between.</p>
+    <p><strong>Why it works:</strong> you start forgetting quickly after you learn something. Each time you review just as it starts to fade, the memory lasts longer before it fades again.</p>
+    <h4>A simple review pattern</h4>
+    <p>Learn it → review <strong>the next day</strong> → <strong>3 days</strong> later → <strong>1 week</strong> later → <strong>2–3 weeks</strong> later → before the exam.</p>
+    <p class="muted">The <a href="#planner">study planner</a> on this page builds this pattern into your timetable for you.</p>
+  </div></details>
+  <details><summary>Interleaving (mixing topics) <span class="tag high">High</span></summary><div class="inner">
+    <p><strong>What it is:</strong> mixing related topics or question types in one session instead of doing 20 of the same type in a row.</p>
+    <p><strong>Why it works:</strong> in an exam, questions don’t come labelled with which chapter they’re from. Mixing teaches you to spot the type of problem and choose the right method. It is especially powerful in maths, physics, chemistry and economics.</p>
+    <p><strong>Try it:</strong> after you’ve learned three topics, make a practice set that shuffles questions from all three.</p>
+  </div></details>
+  <details><summary>Elaboration (asking why and how) <span class="tag mod">Moderate–High</span></summary><div class="inner">
+    <p><strong>What it is:</strong> explaining <em>why</em> something is true and <em>how</em> it connects to other ideas.</p>
+    <p><strong>Try it:</strong> for each fact, ask “Why does this happen?”, “How is this similar to or different from…?” and “What would happen if…?” Write your answers in full sentences.</p>
+    <p>This is how you build the linked, explained thinking that NCEA Merit/Excellence and the higher Cambridge marks reward.</p>
+  </div></details>
+  <details><summary>Dual coding (words + pictures) <span class="tag mod">Moderate–High</span></summary><div class="inner">
+    <p><strong>What it is:</strong> putting the same information into both words and a visual: a diagram, timeline, flowchart, graph or labelled sketch.</p>
+    <p><strong>Try it:</strong> turn a page of notes into one diagram from memory, then add short labels. Draw a process (photosynthesis, the water cycle, the causes of a war) as a flowchart.</p>
+    <p class="muted">Note: this is not the same as “learning styles”. Everyone benefits from words <em>and</em> pictures (see myths below).</p>
+  </div></details>
+  <details><summary>Concrete examples <span class="tag mod">Moderate</span></summary><div class="inner">
+    <p><strong>What it is:</strong> linking abstract ideas to specific, real examples, and ideally finding more than one.</p>
+    <p><strong>Try it:</strong> for “opportunity cost”, “natural selection” or “dramatic irony”, write two examples from class and one you came up with yourself. Explain how each example shows the idea.</p>
+  </div></details>
+
+  <h3 style="margin-top:2rem">Popular methods that don’t work well on their own</h3>
+  <div class="grid g2">
+    <div class="card amber"><h3>Rereading <span class="tag low">Low</span></h3><p>Rereading feels comfortable because the words look familiar. But recognising something isn’t the same as remembering it. <strong>Fix:</strong> read once, then close the book and test yourself.</p></div>
+    <div class="card amber"><h3>Highlighting <span class="tag low">Low</span></h3><p>Most students highlight too much and never use it again. <strong>Fix:</strong> highlight sparingly, then turn each highlight into a question you can test yourself on.</p></div>
+    <div class="card amber"><h3>Copying out notes <span class="tag low">Low</span></h3><p>Making notes look nice uses a lot of time and not much thinking. <strong>Fix:</strong> summarise <em>from memory</em>, then check.</p></div>
+    <div class="card amber"><h3>Cramming <span class="tag low">Low</span></h3><p>Cramming can get you through the next day, but the knowledge disappears fast. NCEA Level 2 and 3 and Cambridge A Level build on earlier years, so you will pay for cramming later.</p></div>
+  </div>
+  <div class="callout"><strong>Myth buster: learning styles.</strong> Being taught only in your “preferred style” (visual, auditory or kinaesthetic) does <em>not</em> improve learning. Research has tested this many times. What matters is choosing the best way to show the <em>content</em>: maps for geography, diagrams for cells, speaking for languages.</div>
+</section>
+
+<!-- ============ ENVIRONMENT ============ -->
+<section class="block" id="environment">
+  <div class="kicker">Study space</div>
+  <h2>Setting up your study environment</h2>
+  <p class="lead">Your surroundings affect how well you can concentrate. You don’t need a perfect desk. You need a space that makes focusing easy and getting distracted hard.</p>
+  <div class="grid g3">
+    <div class="card"><h3>📱 Phone</h3><ul><li>In another room, not just face-down on the desk.</li><li>Use Focus / Do Not Disturb mode or an app blocker during study blocks.</li><li>Check messages in your breaks, not during work time.</li></ul></div>
+    <div class="card"><h3>🪑 The spot</h3><ul><li>Use the same place each time if you can. Your brain starts to link that place with working.</li><li>Avoid studying in bed. Keep your bed for sleep.</li><li>Good light, a clear desk, and only the materials for <em>this</em> session.</li></ul></div>
+    <div class="card"><h3>🎧 Sound</h3><ul><li>Quiet is best for hard reading and writing.</li><li>Songs with lyrics compete with the words you’re reading, so if you want music, choose instrumental.</li><li>Noise-cancelling headphones or earplugs help in busy houses.</li></ul></div>
+    <div class="card"><h3>💻 Laptop</h3><ul><li>Close every tab you don’t need for this task.</li><li>One task at a time. Switching between tasks costs time and accuracy.</li><li>Handwriting is great for practice answers, because most exams are still handwritten.</li></ul></div>
+    <div class="card"><h3>💧 Body</h3><ul><li>Water on the desk, a proper snack, and move your body in every break.</li><li>A 10–20 minute walk outside is one of the quickest ways to reset your focus.</li><li>Keep caffeine and energy drinks away from evening study, because they wreck your sleep.</li></ul></div>
+    <div class="card"><h3>🏠 Busy household?</h3><ul><li>Try the school library, a local public library, or a quiet corner at lunchtime.</li><li>Agree on “study hours” with your family and put a sign on the door.</li><li>Studying with a friend works well for <em>testing each other</em>. It works badly for chatting.</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:2rem">Check your study space</h3>
+  <p class="muted">Tick what’s true for you right now. Your ticks are saved in this browser.</p>
+  <div class="meter" aria-hidden="true"><span id="envmeter"></span></div>
+  <ul class="check" id="envcheck">
+    <li><input type="checkbox" id="e1"><label for="e1" style="font:inherit">My phone is in a different room or locked in focus mode.</label></li>
+    <li><input type="checkbox" id="e2"><label for="e2" style="font:inherit">I’m at a desk or table, not on my bed.</label></li>
+    <li><input type="checkbox" id="e3"><label for="e3" style="font:inherit">My desk only has what I need for this session.</label></li>
+    <li><input type="checkbox" id="e4"><label for="e4" style="font:inherit">I know exactly what task I’m doing (not just “study science”).</label></li>
+    <li><input type="checkbox" id="e5"><label for="e5" style="font:inherit">Any music is instrumental, or it’s quiet.</label></li>
+    <li><input type="checkbox" id="e6"><label for="e6" style="font:inherit">Only the tabs I need are open.</label></li>
+    <li><input type="checkbox" id="e7"><label for="e7" style="font:inherit">I have water and I’ve eaten.</label></li>
+    <li><input type="checkbox" id="e8"><label for="e8" style="font:inherit">I’ve set a timer for my study block.</label></li>
+  </ul>
+  <p id="envmsg" class="muted"></p>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section class="block" id="questions">
+  <div class="kicker">Reading questions</div>
+  <h2>Working out what the question is really asking</h2>
+  <p class="lead">Many lost marks come from answering a question that wasn’t asked, not from gaps in knowledge. Strong students slow down and take a question apart before they write anything.</p>
+
+  <div class="grid g2">
+    <div class="card red">
+      <h3>The BUG method</h3>
+      <ol class="steps">
+        <li><strong>B</strong>ox the command word (describe, explain, discuss, evaluate…).</li>
+        <li><strong>U</strong>nderline the key content words and any limits (“<u>two</u> reasons”, “<u>using the graph</u>”, “<u>in the context of</u>…”).</li>
+        <li><strong>G</strong>lance back over the question after you’ve answered. Did you do every part?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Five questions to ask before you write</h3>
+      <ol class="steps">
+        <li>What is the <strong>command word</strong> telling me to do?</li>
+        <li>What is the <strong>topic</strong>, and what exactly is it limited to?</li>
+        <li>How many <strong>marks</strong> or how much space? That shows how much detail they want.</li>
+        <li>Is there a <strong>resource</strong> (graph, text, diagram, data) I must use?</li>
+        <li>Is there a <strong>context</strong> (a named organism, place, text, business) I must refer to?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout blue"><strong>Marks = points.</strong> In Cambridge papers, one mark usually means one clear, separate point. A 4-mark “explain” question normally needs four separate pieces of reasoning, not one long sentence. In NCEA, the space provided and the words “explain”, “discuss” or “justify” show what depth the marker is looking for.</div>
+
+  <h3 style="margin-top:2rem">Command words: what they want you to do</h3>
+  <p class="muted">Filter by level. NCEA and Cambridge use similar words. Always check your subject’s own glossary too, because some subjects use a word in a particular way.</p>
+  <div class="tabs noprint" role="group" aria-label="Filter command words">
+    <button class="btn line small on" data-cw="all" type="button">All</button>
+    <button class="btn line small" data-cw="A" type="button">Knowledge (lower)</button>
+    <button class="btn line small" data-cw="M" type="button">Understanding (middle)</button>
+    <button class="btn line small" data-cw="E" type="button">Higher thinking</button>
+  </div>
+  <div class="tablewrap"><table id="cwtable"><thead><tr><th style="width:16%">Command word</th><th>What it means</th><th style="width:34%">How to start</th></tr></thead><tbody></tbody></table></div>
+
+  <h3 style="margin-top:2rem">Quick quiz: match the command word</h3>
+  <div class="card navy" id="cwquiz">
+    <p class="muted" id="cwqcount"></p>
+    <p id="cwqtext" style="font-weight:700"></p>
+    <div class="qopts" id="cwqopts"></div>
+    <p class="feedback" id="cwqfb" aria-live="polite"></p>
+    <div class="row"><button class="btn small" id="cwqnext" type="button">Next question</button><span class="muted" id="cwqscore"></span></div>
+  </div>
+</section>
+
+<!-- ============ ANSWERS ============ -->
+<section class="block" id="answers">
+  <div class="kicker">Writing answers</div>
+  <h2>Writing answers that earn the marks</h2>
+  <p class="lead">Markers can only give marks for what is on the page. A good answer is clear, uses the right subject words, answers the exact question, and shows <em>linked</em> reasoning.</p>
+
+  <h3>From Achieved to Excellence (NCEA, and Years 8–10)</h3>
+  <div class="ame">
+    <div class="a"><h4>Achieved: describe</h4><p><strong>What</strong> happens. Correct facts and key words, definitions, naming and identifying.</p><p class="muted">“Plants need light for photosynthesis.”</p></div>
+    <div class="m"><h4>Merit: explain</h4><p><strong>How</strong> or <strong>why</strong> it happens. Gives reasons and uses “because”, “this means”, “so”.</p><p class="muted">“…because light energy is absorbed by chlorophyll and used to make glucose, so with less light, less glucose is made.”</p></div>
+    <div class="e"><h4>Excellence: discuss / justify</h4><p><strong>Links</strong> several ideas, compares or evaluates them, and ties back to the context of the question.</p><p class="muted">“…so in the shaded pot growth slowed. At this point, light, not CO₂ or temperature, was limiting the rate. That is why adding more CO₂ to the shaded pot would not speed up growth.”</p></div>
+  </div>
+
+  <h3 style="margin-top:2rem">Answer frameworks</h3>
+  <div class="grid g3">
+    <div class="card"><h3>PEEL: paragraphs</h3><p><strong>P</strong>oint: answer the question in one sentence.<br><strong>E</strong>vidence: a quote, data, example or fact.<br><strong>E</strong>xplain: how the evidence proves your point.<br><strong>L</strong>ink: back to the question or on to your next point.</p><p class="muted">English, History, Social Studies, Geography, Classics, Business.</p></div>
+    <div class="card"><h3>What → How → Why → Link: science</h3><p><strong>What</strong> is the idea or observation?<br><strong>How</strong> does it happen (the process)?<br><strong>Why</strong> does that happen (the underlying science)?<br><strong>Link</strong> to the context in the question.</p><p class="muted">Biology, Chemistry, Physics, Earth and Space Science.</p></div>
+    <div class="card"><h3>GRASS: calculations</h3><p><strong>G</strong>iven: list the values and units.<br><strong>R</strong>equired: what are you finding?<br><strong>A</strong>nalysis: which formula?<br><strong>S</strong>ubstitute: put the numbers in.<br><strong>S</strong>olve: answer with <em>units</em> and sensible significant figures.</p><p class="muted">Maths, Physics, Chemistry, Economics.</p></div>
+    <div class="card"><h3>Evaluate / discuss</h3><p>One side, with reasons → the other side, with reasons → which is stronger <em>and why</em> → a conclusion that answers the question.</p><p class="muted">Cambridge “evaluate” and “discuss”, NCEA Excellence.</p></div>
+    <div class="card"><h3>Graphs and data</h3><p><strong>Trend</strong> (overall pattern) → <strong>Data</strong> (quote numbers <em>with units</em>) → <strong>Anomalies</strong> → <strong>Explain</strong> the pattern using the science.</p><p class="muted">Any subject with figures, tables or resource material.</p></div>
+    <div class="card"><h3>Essays (Y12–13)</h3><p>Thesis in the first two sentences → each paragraph argues <em>one</em> part of the thesis → topic sentences that answer the question → a conclusion that goes further than summarising.</p><p class="muted">English, History, Classics, Art History, A Level humanities.</p></div>
+  </div>
+
+  <h3 style="margin-top:2rem">Habits of strong answers</h3>
+  <div class="grid g2">
+    <div class="card green"><h3>Do</h3><ul>
+      <li>Use the words from the question in your first sentence.</li>
+      <li>Use correct subject vocabulary, and use it accurately.</li>
+      <li>Refer to the resource or context <em>by name</em>.</li>
+      <li>Write connectives that show reasoning: <em>because, therefore, this means that, as a result, whereas, however</em>.</li>
+      <li>Give units, labels and working in calculations and diagrams.</li>
+      <li>Use the space or marks as a guide to how much to write.</li>
+    </ul></div>
+    <div class="card red"><h3>Avoid</h3><ul>
+      <li>Writing everything you know about the topic (a “brain dump” answer).</li>
+      <li>Vague words: “it”, “stuff”, “affects”, “bad for the environment”.</li>
+      <li>Repeating the question without adding anything.</li>
+      <li>Describing when the question says explain, or explaining when it says evaluate.</li>
+      <li>Leaving any answer blank. A sensible partial answer can still earn marks.</li>
+      <li>Contradicting yourself. Cross out cleanly if you change your mind.</li>
+    </ul></div>
+  </div>
+
+  <h3 style="margin-top:2rem">Worked example</h3>
+  <div class="card navy">
+    <p><strong>Question:</strong> <em>Explain why a person’s heart rate increases during exercise.</em> (Science)</p>
+    <div class="ame" style="margin-top:.8rem">
+      <div class="a"><h4>Weak</h4><p>“Your heart beats faster because you are exercising and you need more energy.”</p><p class="muted">Restates the question. Gives no “how” or “why”.</p></div>
+      <div class="m"><h4>Better</h4><p>“During exercise muscles respire more to release more energy. This needs more oxygen and glucose, so the heart beats faster to deliver more blood.”</p><p class="muted">Gives a reason and uses the correct process.</p></div>
+      <div class="e"><h4>Strong</h4><p>“During exercise, muscle cells carry out more aerobic respiration (glucose + oxygen → carbon dioxide + water, releasing energy) to power contraction. The heart rate increases so more blood is pumped per minute. This delivers oxygen and glucose to the muscles faster and removes the extra carbon dioxide they produce. Without this, muscles would switch to anaerobic respiration, which releases less energy and causes fatigue.”</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANNING BY YEAR ============ -->
+<section class="block" id="planning">
+  <div class="kicker">Study planning</div>
+  <h2>What to focus on in each year group</h2>
+  <p class="lead">Study habits should grow as you move through school. Pick your year to see what matters most now, how much independent study to aim for, and the key dates to plan around.</p>
+  <div class="tabs noprint" role="tablist" aria-label="Year level">
+    <button class="btn line small on" role="tab" aria-selected="true" data-yr="y8" type="button">Year 8</button>
+    <button class="btn line small" role="tab" aria-selected="false" data-yr="y910" type="button">Years 9–10</button>
+    <button class="btn line small" role="tab" aria-selected="false" data-yr="y11" type="button">Year 11</button>
+    <button class="btn line small" role="tab" aria-selected="false" data-yr="y12" type="button">Year 12</button>
+    <button class="btn line small" role="tab" aria-selected="false" data-yr="y13" type="button">Year 13</button>
+  </div>
+
+  <div class="tabpanel on" id="yr-y8" role="tabpanel">
+    <div class="grid g3">
+      <div class="card"><h3>Focus: build the habits</h3><ul><li>Write homework into a planner the moment it’s set.</li><li>Learn to make flashcards and quiz yourself.</li><li>Keep organised folders or digital files for each subject.</li><li>Ask questions in class. It is a skill to practise, not a weakness.</li></ul></div>
+      <div class="card"><h3>Aim for</h3><p><strong>30–60 minutes</strong> on a school night, including homework. Add a 15-minute “recall” session twice a week where you test yourself on the week’s learning.</p></div>
+      <div class="card"><h3>Before tests</h3><p>Start <strong>one week out</strong>. Make a one-page summary from memory, test yourself with flashcards over several days, and do any practice questions your teacher provides.</p></div>
+    </div>
+  </div>
+  <div class="tabpanel" id="yr-y910" role="tabpanel">
+    <div class="grid g3">
+      <div class="card"><h3>Focus: independent study</h3><ul><li>Weekly review: every Sunday, spend 20 minutes per subject testing yourself on that week’s work.</li><li>Learn the command words (above) and practise using them.</li><li>Start keeping a list of mistakes and the corrected answer for each.</li><li>Get comfortable with exam conditions: timed, handwritten, no notes.</li></ul></div>
+      <div class="card"><h3>Aim for</h3><p><strong>1–1½ hours</strong> on a school night across homework and review, with at least one day off each week.</p></div>
+      <div class="card"><h3>Before exams</h3><p>Start <strong>3–4 weeks out</strong>. Use the <a href="#planner">planner</a> to space and mix your subjects. Do at least one full practice paper per subject under timed conditions.</p></div>
+    </div>
+  </div>
+  <div class="tabpanel" id="yr-y11" role="tabpanel">
+    <div class="grid g3">
+      <div class="card"><h3>Focus: qualifications begin</h3><ul><li>Find out exactly how each subject is assessed: internals, externals, Cambridge IGCSE papers, and the dates.</li><li>Read the standards, or the Cambridge syllabus, for each subject. Know what you’ll be judged on.</li><li>Treat internals as projects: break them into weekly milestones and never leave them to the last weekend.</li><li>Start a past-paper bank for each subject from Term 2.</li></ul></div>
+      <div class="card"><h3>Aim for</h3><p><strong>1½–2 hours</strong> on a school night in busy periods. Keep a weekend block for spaced review and past papers.</p></div>
+      <div class="card"><h3>Key dates</h3><p>School exams and practice exams usually come in Term 3. NCEA externals and Cambridge exams run late Term 3 to Term 4 (Oct–Nov). Start your structured revision plan <strong>at least 6–8 weeks</strong> before.</p></div>
+    </div>
+  </div>
+  <div class="tabpanel" id="yr-y12" role="tabpanel">
+    <div class="grid g3">
+      <div class="card"><h3>Focus: depth and endorsement</h3><ul><li>Aim for Merit and Excellence explanations from day one, and practise “explain”, “discuss” and “evaluate” every week.</li><li>Use marking schedules and examiner reports to see exactly what top answers include.</li><li>Cambridge AS: learn the syllabus line by line and tick off each point as you master it.</li><li>Balance internals with ongoing review for externals.</li></ul></div>
+      <div class="card"><h3>Aim for</h3><p><strong>2 hours</strong> on most school nights in busy periods, including <strong>one past-paper question per subject per week</strong> through the year.</p></div>
+      <div class="card"><h3>Planning</h3><p>Plan your term on a single calendar with every internal due date. Build your exam plan <strong>8–10 weeks</strong> before externals, with three phases: learn, retrieve, timed papers.</p></div>
+    </div>
+  </div>
+  <div class="tabpanel" id="yr-y13" role="tabpanel">
+    <div class="grid g3">
+      <div class="card"><h3>Focus: independence and the next step</h3><ul><li>Study like a university student: plan the week, keep your own question bank, and work through whole past papers.</li><li>Check entry requirements (University Entrance, scholarship or programme requirements) early, and plan your subjects around them.</li><li>Scholarship and A Level: read widely outside class and practise extended writing under time pressure.</li><li>Protect your wellbeing. This is a long year.</li></ul></div>
+      <div class="card"><h3>Aim for</h3><p><strong>2–3 hours</strong> on most school days in peak periods, with one full rest day each week. Consistency beats huge one-off sessions.</p></div>
+      <div class="card"><h3>Planning</h3><p>Plan the whole year backwards from your final exams and deadlines. Start revision for externals and A Level <strong>10–12 weeks</strong> out, and get feedback from your teacher on timed answers every fortnight.</p></div>
+    </div>
+  </div>
+  <div class="callout"><strong>The weekly rhythm that works at every level:</strong> learn in class → <strong>same day</strong> quick review (10 min) → <strong>end of week</strong> self-test → <strong>monthly</strong> mixed review of everything so far. If you keep this up, exam revision becomes <em>re</em>-learning, not learning from scratch.</div>
+</section>
+
+<!-- ============ PLANNER ============ -->
+<section class="block" id="planner">
+  <div class="kicker">Interactive tool</div>
+  <h2>Build my study plan</h2>
+  <p class="lead">Enter your subjects and exam date. The planner builds a spaced, mixed timetable in three phases: <strong>learn and summarise</strong>, then <strong>retrieve and practise</strong>, then <strong>timed exam practice</strong>. Print it or save it as a PDF.</p>
+  <div class="card noprint">
+    <div class="formgrid">
+      <div><label for="pyear">Year level</label><select id="pyear"><option value="8">Year 8</option><option value="9">Year 9</option><option value="10">Year 10</option><option value="11" selected>Year 11</option><option value="12">Year 12</option><option value="13">Year 13</option></select></div>
+      <div><label for="pstart">Start date</label><input type="date" id="pstart"></div>
+      <div><label for="pexam">First exam date</label><input type="date" id="pexam"></div>
+      <div><label for="psess">Study blocks per school night</label><select id="psess"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div><label for="pwk">Study blocks per weekend day</label><select id="pwk"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      <div><label for="prest">Rest day</label><select id="prest"><option value="-1">None</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0" selected>Sunday</option></select></div>
+    </div>
+    <label for="psubj">Subjects (one per line, or separated by commas)</label>
+    <textarea id="psubj" rows="3">English, Maths, Science, Social Studies, Geography</textarea>
+    <div class="row" style="margin-top:1rem"><button class="btn" id="pbuild" type="button">Build my plan</button><button class="btn line" id="pprint" type="button">Print / save as PDF</button></div>
+  </div>
+  <div id="planout" aria-live="polite"></div>
+</section>
+
+<!-- ============ FOCUS TIMER ============ -->
+<section class="block" id="focus">
+  <div class="kicker">Interactive tool</div>
+  <h2>Focus timer</h2>
+  <p class="lead">Work in focused blocks with short breaks. Younger students usually do well with 25/5. Seniors often prefer 45/10 or 50/10 for essays and past papers. In each break, stand up, move and look away from screens.</p>
+  <div class="grid g2">
+    <div class="card red">
+      <div class="timer-mode" id="tmode">Focus</div>
+      <div class="timer" id="tclock" aria-live="off">25:00</div>
+      <div class="row" style="justify-content:center;margin-bottom:1rem">
+        <button class="btn" id="tstart" type="button">Start</button>
+        <button class="btn line" id="treset" type="button">Reset</button>
+      </div>
+      <div class="row" style="justify-content:center" role="group" aria-label="Timer length">
+        <button class="btn line small on" data-t="25,5" type="button">25 / 5</button>
+        <button class="btn line small" data-t="45,10" type="button">45 / 10</button>
+        <button class="btn line small" data-t="50,10" type="button">50 / 10</button>
+      </div>
+      <p class="muted" style="text-align:center;margin-top:1rem" id="tcount">Focus blocks completed today: 0</p>
+    </div>
+    <div class="card">
+      <h3>Make each block count</h3>
+      <ol class="steps">
+        <li><strong>Set one specific goal</strong> before you press start: “Do Q1–4 of the 2023 paper”, not “do chemistry”.</li>
+        <li><strong>Start with retrieval:</strong> spend the first 3 minutes writing what you remember from last time.</li>
+        <li><strong>Park distractions:</strong> keep a scrap of paper to note random thoughts, then deal with them in the break.</li>
+        <li><strong>End with a check:</strong> what did I get wrong? Add it to your mistakes list.</li>
+        <li><strong>After 3–4 blocks</strong> take a longer 20–30 minute break.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAM DAY ============ -->
+<section class="block" id="examday">
+  <div class="kicker">Exam day</div>
+  <h2>Before, during and after the exam</h2>
+  <div class="grid g3">
+    <div class="card"><h3>The night before</h3><ul>
+      <li>Do a light review only: flashcards or your one-page summary. No new content.</li>
+      <li>Pack your bag: pens (black/blue), pencil, ruler, an approved calculator, ID or exam slip, and water in a clear bottle.</li>
+      <li>Check the time, room and any equipment rules.</li>
+      <li>Get to bed at your normal time. Sleep helps your memory more than an extra hour of study.</li>
+    </ul></div>
+    <div class="card red"><h3>In the exam</h3><ul>
+      <li><strong>Reading time:</strong> scan the whole paper, then plan your order and time.</li>
+      <li><strong>Time rule:</strong> divide the minutes by the marks. For example, a 90-minute, 75-mark paper is about 1 minute per mark plus checking time.</li>
+      <li>Use BUG on every question.</li>
+      <li>Stuck? Mark it, move on, and come back later. Don’t let one question eat 15 minutes.</li>
+      <li>Plan longer answers with a few quick dot points first.</li>
+      <li>Use the last 5–10 minutes to check units, labels, and that you’ve answered every part.</li>
+    </ul></div>
+    <div class="card"><h3>Afterwards</h3><ul>
+      <li>Avoid going over every answer with friends. It changes nothing and makes you anxious.</li>
+      <li>Eat, move, have a short rest, then switch to the next subject.</li>
+      <li>When results come back, focus on <em>why</em> you lost marks and add it to your mistakes list.</li>
+    </ul></div>
+  </div>
+  <div class="callout blue"><strong>If your mind goes blank:</strong> put your pen down, breathe slowly (in for 4, hold for 4, out for 6) three times, then write <em>anything</em> you know about the topic on the planning page. Remembering one fact often brings back the next.</div>
+</section>
+
+<!-- ============ WELLBEING ============ -->
+<section class="block" id="wellbeing">
+  <div class="kicker">Wellbeing</div>
+  <h2>Look after yourself while you study</h2>
+  <p class="lead">Wellbeing and good results go together. A rested, fed, active brain learns faster and remembers more. Some stress before exams is normal and can even help you focus. Stress that stops you sleeping, eating or working is a sign to talk to someone.</p>
+  <div class="grid g4">
+    <div class="card green"><h3>😴 Sleep</h3><p>8–10 hours for teenagers. Keep a regular bedtime and no screens for 30–60 minutes before sleep.</p></div>
+    <div class="card green"><h3>🏃 Move</h3><p>Exercise every day, even a short walk. It lifts your mood and sharpens your focus.</p></div>
+    <div class="card green"><h3>🍎 Fuel</h3><p>Regular meals, water and slow-release snacks. Don’t skip breakfast on exam days.</p></div>
+    <div class="card green"><h3>🤝 Connect</h3><p>Keep time for friends, family, sport and things you enjoy. Rest is part of the plan, not a reward for finishing it.</p></div>
+  </div>
+  <div class="callout"><strong>Need to talk?</strong> Talk to your tutor, the school counsellor, or any teacher you trust. You can also free call or text <strong>1737</strong> any time to talk with a trained counsellor, or contact <strong>Youthline</strong> on <strong>0800 376 633</strong> or free text <strong>234</strong>. In an emergency, call <strong>111</strong>.</div>
+</section>
+
+<!-- ============ PRINTABLE CHECKLIST ============ -->
+<section class="block" id="checklist">
+  <div class="kicker">Printable</div>
+  <h2>My study session checklist</h2>
+  <div class="grid g2">
+    <div class="card navy"><h3>Before</h3><ul class="check">
+      <li><input type="checkbox" aria-label="done"> Phone away, timer set</li>
+      <li><input type="checkbox" aria-label="done"> One specific goal written down</li>
+      <li><input type="checkbox" aria-label="done"> Brain dump of what I remember from last time</li>
+    </ul></div>
+    <div class="card navy"><h3>During</h3><ul class="check">
+      <li><input type="checkbox" aria-label="done"> Testing myself, not just rereading</li>
+      <li><input type="checkbox" aria-label="done"> Mixing question types where I can</li>
+      <li><input type="checkbox" aria-label="done"> Explaining <em>why</em> and <em>how</em> in full sentences</li>
+    </ul></div>
+    <div class="card navy"><h3>After</h3><ul class="check">
+      <li><input type="checkbox" aria-label="done"> Checked answers and corrected mistakes in a different colour</li>
+      <li><input type="checkbox" aria-label="done"> Added mistakes to my mistakes list</li>
+      <li><input type="checkbox" aria-label="done"> Planned when I’ll review this next (1 day / 3 days / 1 week)</li>
+    </ul></div>
+    <div class="card navy"><h3>Weekly</h3><ul class="check">
+      <li><input type="checkbox" aria-label="done"> Self-test on every subject’s week of learning</li>
+      <li><input type="checkbox" aria-label="done"> Checked upcoming deadlines and assessments</li>
+      <li><input type="checkbox" aria-label="done"> At least one full rest day</li>
+    </ul></div>
+  </div>
+  <p class="noprint" style="margin-top:1rem"><button class="btn line" type="button" onclick="window.print()">Print this guide</button></p>
+</section>
+
+</main>
+
+<footer><div class="inner"><span>Mrs Cole’s Everything Study Guide · St Peter’s School, Cambridge</span><span><a href="index.html">Mrs Cole’s 8 Science Website</a></span></div></footer>
+
+<script>
+/* ---------- theme + menu ---------- */
+(function(){
+  const root=document.documentElement, saved=localStorage.getItem("stp-theme");
+  if(saved) root.setAttribute("data-theme",saved);
+  document.getElementById("themebtn").onclick=()=>{
+    const dark = root.getAttribute("data-theme")==="dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = dark?"light":"dark"; root.setAttribute("data-theme",next); localStorage.setItem("stp-theme",next);
+  };
+  const mb=document.getElementById("menubtn"), nav=document.getElementById("mainnav");
+  mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");mb.setAttribute("aria-expanded",false)}));
+})();
+
+/* ---------- environment checklist ---------- */
+(function(){
+  const boxes=[...document.querySelectorAll("#envcheck input")], key="stp-env";
+  const saved=JSON.parse(localStorage.getItem(key)||"{}");
+  const msg=document.getElementById("envmsg"), meter=document.getElementById("envmeter");
+  function upd(){
+    const n=boxes.filter(b=>b.checked).length, pct=Math.round(n/boxes.length*100);
+    meter.style.width=pct+"%";
+    msg.textContent = n===boxes.length ? "Your study space is ready. Start your timer."
+      : n>=5 ? `${n}/${boxes.length}: nearly there. Fix the last ${boxes.length-n} and you’re set.`
+      : `${n}/${boxes.length}: sort out a few more of these before you start.`;
+    const s={}; boxes.forEach(b=>s[b.id]=b.checked); localStorage.setItem(key,JSON.stringify(s));
+  }
+  boxes.forEach(b=>{b.checked=!!saved[b.id]; b.addEventListener("change",upd)}); upd();
+})();
+
+/* ---------- command words ---------- */
+const CW=[
+ ["State / Name / Give","A","Give a short answer with no explanation.","Just the fact: “Chlorophyll.”"],
+ ["Identify","A","Pick out or recognise something, often from a resource.","“The independent variable is…”"],
+ ["Define","A","Give the exact meaning of a term.","“[Term] is…” Use the textbook-precise wording."],
+ ["Describe","A","Say what something is like or what happens. Give the features or the pattern. No reasons needed.","“As temperature increases from 10 °C to 40 °C, the rate…”"],
+ ["Outline","A","Give the main points briefly, without detail.","Short dot points or a few concise sentences."],
+ ["Calculate","A","Work out a numerical answer, showing working.","Formula → substitution → answer with units."],
+ ["Explain","M","Give reasons. Say how or why something happens, with cause and effect.","“…because… This means that… Therefore…”"],
+ ["Compare","M","Give similarities AND differences, referring to both things in each point.","“Whereas A…, B…”, “Both A and B…”"],
+ ["Contrast","M","Give the differences only, referring to both things.","“A is…, however B is…”"],
+ ["Suggest","M","Apply what you know to an unfamiliar situation. More than one answer may be accepted.","“A possible reason is… because…”"],
+ ["Interpret","M","Explain the meaning of data, a text or a source.","“The graph shows… which suggests…”"],
+ ["Analyse","E","Break into parts and examine how they relate. Find patterns, causes and effects.","“The key factor is… which leads to… In turn…”"],
+ ["Discuss","E","Consider different ideas or factors, explain each in depth, and link them.","Present several points, explain each, connect them and conclude."],
+ ["Evaluate","E","Judge the strengths and weaknesses or importance, and reach a supported conclusion.","“On one hand… On the other… Overall, … is more significant because…”"],
+ ["Justify","E","Support a decision or conclusion with evidence and reasoning.","“I conclude… This is supported by… because…”"],
+ ["Assess","E","Weigh up how important or effective something is, then make a judgement.","“To a large extent… because… although…”"],
+ ["To what extent","E","Judge how far a statement is true. Consider both sides and give a clear verdict.","“To a significant extent… however… Overall…”"]
+];
+(function(){
+  const tb=document.querySelector("#cwtable tbody");
+  const lv={A:'<span class="tag" style="background:var(--a-bg)">Lower</span>',M:'<span class="tag" style="background:var(--m-bg)">Middle</span>',E:'<span class="tag" style="background:var(--e-bg)">Higher</span>'};
+  function draw(f){
+    tb.innerHTML=CW.filter(c=>f==="all"||c[1]===f).map(c=>`<tr><td><strong>${c[0]}</strong><br>${lv[c[1]]}</td><td>${c[2]}</td><td class="muted">${c[3]}</td></tr>`).join("");
+  }
+  document.querySelectorAll("[data-cw]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-cw]").forEach(x=>x.classList.remove("on")); b.classList.add("on"); draw(b.dataset.cw);
+  });
+  draw("all");
+})();
+
+/* ---------- command word quiz ---------- */
+const QZ=[
+ {q:"“Using the graph, ______ how the rate of reaction changes as temperature increases.” You only need to state the pattern, with data. Which command word fits?",a:"Describe",o:["Describe","Evaluate","Justify","Define"],fb:"Describe = say what happens or the pattern. No reasons needed."},
+ {q:"You must give reasons showing HOW or WHY something happens. Which command word?",a:"Explain",o:["State","Explain","Outline","Identify"],fb:"Explain = cause and effect: “because… therefore…”."},
+ {q:"You must weigh up strengths and weaknesses and finish with a supported judgement.",a:"Evaluate",o:["Describe","Compare","Evaluate","Calculate"],fb:"Evaluate = judge, then reach a conclusion backed by reasons."},
+ {q:"You must give similarities AND differences between two things.",a:"Compare",o:["Contrast","Compare","Define","Suggest"],fb:"Compare = similarities and differences. Contrast = differences only."},
+ {q:"You must apply your knowledge to an unfamiliar situation, and there may be more than one acceptable answer.",a:"Suggest",o:["State","Suggest","Define","Identify"],fb:"Suggest = apply what you know to a new context and give a sensible reason."},
+ {q:"You need to give a short answer only, with no explanation.",a:"State",o:["Discuss","State","Analyse","Justify"],fb:"State = just the fact."},
+ {q:"You must back up a decision or conclusion using evidence and reasoning.",a:"Justify",o:["Justify","Outline","Describe","Name"],fb:"Justify = support your conclusion with evidence and reasons."},
+ {q:"You must explore several ideas in depth, explain each and link them together. This is NCEA Excellence-style thinking.",a:"Discuss",o:["Identify","Discuss","State","Calculate"],fb:"Discuss = several points, each explained, and linked together."}
+];
+(function(){
+  let order=[],i=0,score=0,answered=false;
+  const t=document.getElementById("cwqtext"),o=document.getElementById("cwqopts"),fb=document.getElementById("cwqfb"),
+        nx=document.getElementById("cwqnext"),sc=document.getElementById("cwqscore"),ct=document.getElementById("cwqcount");
+  const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  function start(){order=shuf(QZ.map((_,k)=>k));i=0;score=0;show()}
+  function show(){
+    answered=false; const q=QZ[order[i]];
+    ct.textContent=`Question ${i+1} of ${QZ.length}`; t.textContent=q.q; fb.textContent=""; sc.textContent=`Score: ${score}`;
+    o.innerHTML=""; shuf(q.o).forEach(opt=>{const b=document.createElement("button");b.type="button";b.textContent=opt;
+      b.onclick=()=>{if(answered)return;answered=true;
+        if(opt===q.a){b.classList.add("right");score++;fb.textContent="✓ Correct. "+q.fb}
+        else{b.classList.add("wrong");[...o.children].find(x=>x.textContent===q.a).classList.add("right");fb.textContent="✗ Not quite. "+q.fb}
+        sc.textContent=`Score: ${score}`;
+        nx.textContent = i===QZ.length-1 ? "Play again" : "Next question";
+      }; o.appendChild(b)});
+    nx.textContent="Next question";
+  }
+  nx.onclick=()=>{ if(i>=QZ.length-1){start();return} if(!answered){fb.textContent="Choose an answer first.";return} i++; show(); };
+  start();
+})();
+
+/* ---------- year tabs ---------- */
+document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-yr]").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-selected","false")});
+  b.classList.add("on");b.setAttribute("aria-selected","true");
+  document.querySelectorAll(".tabpanel").forEach(p=>p.classList.remove("on"));
+  document.getElementById("yr-"+b.dataset.yr).classList.add("on");
+});
+
+/* ---------- study planner ---------- */
+(function(){
+  const $=id=>document.getElementById(id), DAY=86400000, DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const today=new Date(); today.setHours(0,0,0,0);
+  const saved=JSON.parse(localStorage.getItem("stp-plan")||"null");
+  $("pstart").value=saved?.start||iso(today);
+  $("pexam").value=saved?.exam||iso(new Date(today.getTime()+42*DAY));
+  if(saved){["pyear","psess","pwk","prest"].forEach(k=>saved[k]&&($(k).value=saved[k]));saved.subj&&($("psubj").value=saved.subj)}
+  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function build(){
+    const subj=$("psubj").value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
+    const start=new Date($("pstart").value+"T00:00"), exam=new Date($("pexam").value+"T00:00");
+    const out=$("planout");
+    if(!subj.length){out.innerHTML='<p class="callout">Add at least one subject.</p>';return}
+    if(isNaN(start)||isNaN(exam)||exam<=start){out.innerHTML='<p class="callout">Choose an exam date after your start date.</p>';return}
+    localStorage.setItem("stp-plan",JSON.stringify({start:$("pstart").value,exam:$("pexam").value,pyear:$("pyear").value,psess:$("psess").value,pwk:$("pwk").value,prest:$("prest").value,subj:$("psubj").value}));
+    const days=Math.round((exam-start)/DAY), sess=+$("psess").value, wk=+$("pwk").value, rest=+$("prest").value;
+    const p1=Math.floor(days*0.4), p2=Math.floor(days*0.8);
+    const learnedOn={}; let rot=0, html="";
+    const lastDay=Math.min(days,7*16);
+    let weekHtml="", weekStart=null, cells=[];
+    const flush=()=>{ if(!cells.length) return;
+      while(cells.length<7) cells.push("<div></div>");
+      const ws=weekStart, we=new Date(ws.getTime()+6*DAY);
+      html+=`<div class="plan-week"><h4><span>Week of ${ws.toLocaleDateString("en-NZ",{day:"numeric",month:"short"})}</span><span>${phaseName(Math.round((ws-start)/DAY))}</span></h4><div class="plan-days">${cells.join("")}</div></div>`;
+      cells=[];
+    };
+    function phaseName(d){return d<p1?"Phase 1 · Learn and summarise":d<p2?"Phase 2 · Retrieve and practise":"Phase 3 · Timed exam practice"}
+    for(let d=0; d<lastDay; d++){
+      const date=new Date(start.getTime()+d*DAY), dow=date.getDay();
+      if(cells.length===0) weekStart=date;
+      let items=[];
+      if(dow===rest){ items.push('<span class="chip rest">Rest day: recharge</span>'); }
+      else{
+        const n=(dow===0||dow===6)?wk:sess;
+        // spaced reviews due today (1, 3, 7, 14 days after first learn)
+        const due=subj.filter(s=>learnedOn[s]!=null && [1,3,7,14,21].includes(d-learnedOn[s]));
+        for(let k=0;k<n;k++){
+          let s, kind;
+          if(k===0 && due.length && d<p2){ s=due[0]; kind="ret"; }
+          else { s=subj[rot%subj.length]; rot++; kind = d<p1?"learn":d<p2?"ret":"exam"; }
+          if(learnedOn[s]==null) learnedOn[s]=d;
+          const label = kind==="learn" ? (learnedOn[s]===d?"learn + summary":"learn + flashcards")
+                      : kind==="ret" ? (k===0&&due.includes(s)?"spaced review: brain dump":"practice Qs (mixed)")
+                      : (k%2===0?"timed past paper":"mark + fix mistakes");
+          items.push(`<span class="chip ${kind}">${esc(s)}: ${label}</span>`);
+        }
+      }
+      cells.push(`<div><b>${DN[dow]} ${date.getDate()}</b>${items.join("")}</div>`);
+      if(cells.length===7) flush();
+    }
+    flush();
+    const weeks=(days/7).toFixed(1);
+    const yr=+$("pyear").value;
+    const note = days<14 ? "You have less than two weeks. Focus on retrieval and past papers rather than new notes."
+               : (yr>=11 && days<42) ? "For NCEA or Cambridge, 6–10 weeks is ideal. Your plan is compressed, so prioritise your weakest subjects."
+               : "This is a good amount of time. Stick to the plan and keep your rest day.";
+    out.innerHTML=`<div class="callout blue"><strong>${days} days (${weeks} weeks) until your first exam.</strong> ${note}${days>lastDay?" The first 16 weeks are shown.":""}</div>
+      <div class="legend"><span class="l1">Learn and summarise</span><span class="l2">Retrieve and practise</span><span class="l3">Timed exam practice</span><span class="l4">Rest</span></div>${html}
+      <p class="muted">Each block is one focus-timer session. Swap subjects around to fit your week, but keep the spacing and the mix.</p>`;
+  }
+  $("pbuild").onclick=build;
+  $("pprint").onclick=()=>{ if(!$("planout").innerHTML) build(); window.print(); };
+  if(saved) build();
+})();
+
+/* ---------- focus timer ---------- */
+(function(){
+  const $=id=>document.getElementById(id);
+  let work=25, brk=5, mode="Focus", left=work*60, tick=null;
+  const k="stp-focus-"+new Date().toDateString();
+  let done=+localStorage.getItem(k)||0;
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  const draw=()=>{$("tclock").textContent=fmt(left);$("tmode").textContent=mode;$("tcount").textContent=`Focus blocks completed today: ${done}`;document.title=(tick?fmt(left)+" · ":"")+"Mrs Cole’s Everything Study Guide | St Peter’s"};
+  function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(c.currentTime+.6)}catch(e){}}
+  function step(){
+    left--; if(left<=0){ beep();
+      if(mode==="Focus"){done++;localStorage.setItem(k,done);mode="Break";left=brk*60}else{mode="Focus";left=work*60}
+    } draw();
+  }
+  $("tstart").onclick=()=>{ if(tick){clearInterval(tick);tick=null;$("tstart").textContent="Start"} else {tick=setInterval(step,1000);$("tstart").textContent="Pause"} draw(); };
+  $("treset").onclick=()=>{clearInterval(tick);tick=null;mode="Focus";left=work*60;$("tstart").textContent="Start";draw()};
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-t]").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+    [work,brk]=b.dataset.t.split(",").map(Number); $("treset").click();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
