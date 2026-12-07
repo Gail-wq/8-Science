@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mrs Cole’s Everything Study Guide | St Peter’s</title>
+<meta name="claude:search" content="A study skills guide for secondary students in Years 8 to 13, covering evidence-based study strategies, study environments, command words, answer frameworks and exam preparation. Students can take a command-word quiz, build a spaced revision timetable, and run a focus timer. Navy, red and blue school colours with card sections; like a revision handbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -584,13 +585,14 @@ footer a{color:#ffb3b6}
 <footer><div class="inner"><span>Mrs Cole’s Everything Study Guide · St Peter’s School, Cambridge</span><span><a href="index.html">Mrs Cole’s 8 Science Website</a></span></div></footer>
 
 <script>
+const LS=(()=>{try{const t=window.localStorage;t.getItem("x");return t}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
 /* ---------- theme + menu ---------- */
 (function(){
-  const root=document.documentElement, saved=localStorage.getItem("stp-theme");
+  const root=document.documentElement, saved=LS.getItem("stp-theme");
   if(saved) root.setAttribute("data-theme",saved);
   document.getElementById("themebtn").onclick=()=>{
     const dark = root.getAttribute("data-theme")==="dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-    const next = dark?"light":"dark"; root.setAttribute("data-theme",next); localStorage.setItem("stp-theme",next);
+    const next = dark?"light":"dark"; root.setAttribute("data-theme",next); LS.setItem("stp-theme",next);
   };
   const mb=document.getElementById("menubtn"), nav=document.getElementById("mainnav");
   mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
@@ -600,7 +602,7 @@ footer a{color:#ffb3b6}
 /* ---------- environment checklist ---------- */
 (function(){
   const boxes=[...document.querySelectorAll("#envcheck input")], key="stp-env";
-  const saved=JSON.parse(localStorage.getItem(key)||"{}");
+  const saved=JSON.parse(LS.getItem(key)||"{}");
   const msg=document.getElementById("envmsg"), meter=document.getElementById("envmeter");
   function upd(){
     const n=boxes.filter(b=>b.checked).length, pct=Math.round(n/boxes.length*100);
@@ -608,7 +610,7 @@ footer a{color:#ffb3b6}
     msg.textContent = n===boxes.length ? "Your study space is ready. Start your timer."
       : n>=5 ? `${n}/${boxes.length}: nearly there. Fix the last ${boxes.length-n} and you’re set.`
       : `${n}/${boxes.length}: sort out a few more of these before you start.`;
-    const s={}; boxes.forEach(b=>s[b.id]=b.checked); localStorage.setItem(key,JSON.stringify(s));
+    const s={}; boxes.forEach(b=>s[b.id]=b.checked); LS.setItem(key,JSON.stringify(s));
   }
   boxes.forEach(b=>{b.checked=!!saved[b.id]; b.addEventListener("change",upd)}); upd();
 })();
@@ -691,7 +693,7 @@ document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{
   const $=id=>document.getElementById(id), DAY=86400000, DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
   const today=new Date(); today.setHours(0,0,0,0);
-  const saved=JSON.parse(localStorage.getItem("stp-plan")||"null");
+  const saved=JSON.parse(LS.getItem("stp-plan")||"null");
   $("pstart").value=saved?.start||iso(today);
   $("pexam").value=saved?.exam||iso(new Date(today.getTime()+42*DAY));
   if(saved){["pyear","psess","pwk","prest"].forEach(k=>saved[k]&&($(k).value=saved[k]));saved.subj&&($("psubj").value=saved.subj)}
@@ -702,7 +704,7 @@ document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{
     const out=$("planout");
     if(!subj.length){out.innerHTML='<p class="callout">Add at least one subject.</p>';return}
     if(isNaN(start)||isNaN(exam)||exam<=start){out.innerHTML='<p class="callout">Choose an exam date after your start date.</p>';return}
-    localStorage.setItem("stp-plan",JSON.stringify({start:$("pstart").value,exam:$("pexam").value,pyear:$("pyear").value,psess:$("psess").value,pwk:$("pwk").value,prest:$("prest").value,subj:$("psubj").value}));
+    LS.setItem("stp-plan",JSON.stringify({start:$("pstart").value,exam:$("pexam").value,pyear:$("pyear").value,psess:$("psess").value,pwk:$("pwk").value,prest:$("prest").value,subj:$("psubj").value}));
     const days=Math.round((exam-start)/DAY), sess=+$("psess").value, wk=+$("pwk").value, rest=+$("prest").value;
     const p1=Math.floor(days*0.4), p2=Math.floor(days*0.8);
     const learnedOn={}; let rot=0, html="";
@@ -758,13 +760,13 @@ document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{
   const $=id=>document.getElementById(id);
   let work=25, brk=5, mode="Focus", left=work*60, tick=null;
   const k="stp-focus-"+new Date().toDateString();
-  let done=+localStorage.getItem(k)||0;
+  let done=+LS.getItem(k)||0;
   const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
   const draw=()=>{$("tclock").textContent=fmt(left);$("tmode").textContent=mode;$("tcount").textContent=`Focus blocks completed today: ${done}`;document.title=(tick?fmt(left)+" · ":"")+"Mrs Cole’s Everything Study Guide | St Peter’s"};
   function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(c.currentTime+.6)}catch(e){}}
   function step(){
     left--; if(left<=0){ beep();
-      if(mode==="Focus"){done++;localStorage.setItem(k,done);mode="Break";left=brk*60}else{mode="Focus";left=work*60}
+      if(mode==="Focus"){done++;LS.setItem(k,done);mode="Break";left=brk*60}else{mode="Focus";left=work*60}
     } draw();
   }
   $("tstart").onclick=()=>{ if(tick){clearInterval(tick);tick=null;$("tstart").textContent="Start"} else {tick=setInterval(step,1000);$("tstart").textContent="Pause"} draw(); };
